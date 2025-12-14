@@ -22,20 +22,21 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool }) => {
   };
 
   const getIconBg = (category: ToolCategory) => {
-    return 'bg-[#ECFDF5]'; // Light Emerald background
+    return 'bg-[#ECFDF5] dark:bg-[#050505] dark:border dark:border-emerald-800/50'; 
   };
 
   return (
     <div 
       onClick={() => navigate(tool.path)}
       className={`
-      group relative bg-white rounded-2xl border border-[#E5E7EB] p-6 
+      group relative bg-white dark:bg-[#0A0A0A] rounded-2xl border border-[#E5E7EB] dark:border-emerald-900 p-6 
       transition-all duration-300 ease-out 
       hover:-translate-y-1 
       shadow-[0_10px_30px_rgba(0,0,0,0.05),0_2px_6px_rgba(0,0,0,0.03)]
-      hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)]
+      dark:shadow-none dark:hover:shadow-[0_0_20px_rgba(5,150,105,0.15)]
+      dark:hover:border-emerald-500
       cursor-pointer flex flex-col h-full
-      ${tool.isAiPowered ? 'ring-1 ring-[#059669]/20 shadow-[0_0_0_4px_rgba(5,150,105,0.05)]' : ''}
+      ${tool.isAiPowered ? 'ring-1 ring-[#059669]/20 shadow-[0_0_0_4px_rgba(5,150,105,0.05)] dark:ring-emerald-800/50' : ''}
     `}>
       {tool.isAiPowered && (
         <div className="absolute top-4 right-4 bg-[#10B981] text-white text-[10px] uppercase font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm">
@@ -48,15 +49,15 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool }) => {
         <tool.icon className={`w-7 h-7 ${getIconColor(tool.category)}`} strokeWidth={2} />
       </div>
 
-      <h3 className="text-xl font-bold text-[#0F172A] mb-2 group-hover:text-[#059669] transition-colors">
+      <h3 className="text-xl font-bold text-[#0F172A] dark:text-white mb-2 group-hover:text-[#059669] dark:group-hover:text-[#34D399] transition-colors">
         {tool.title}
       </h3>
       
-      <p className="text-[#475569] text-base leading-relaxed mb-6 flex-grow">
+      <p className="text-[#475569] dark:text-gray-400 text-base leading-relaxed mb-6 flex-grow">
         {tool.description}
       </p>
 
-      <div className="flex items-center text-[#059669] font-medium text-sm mt-auto opacity-0 transform translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+      <div className="flex items-center text-[#059669] dark:text-[#34D399] font-medium text-sm mt-auto opacity-0 transform translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
         Try Tool <ArrowUpRight className="w-4 h-4 ml-1" />
       </div>
     </div>

@@ -212,41 +212,38 @@ const ImageConverter: React.FC = () => {
       }
   };
 
-  // ----------------------------------------------------------------------
-  // VIEW: EMPTY STATE (Upload)
-  // ----------------------------------------------------------------------
   if (!file) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] py-16 px-6 lg:px-12">
+      <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#020202] py-16 px-6 lg:px-12">
         <div className="max-w-5xl mx-auto">
           <div className="mb-10 text-center md:text-left">
-            <Link to="/" className="inline-flex items-center text-[#475569] hover:text-[#059669] transition-colors mb-4 font-medium">
+            <Link to="/" className="inline-flex items-center text-[#475569] dark:text-gray-400 hover:text-[#059669] transition-colors mb-4 font-medium">
               <ArrowLeft className="w-5 h-5 mr-2" /> Back to Home
             </Link>
-            <h1 className="text-4xl font-bold text-[#0F172A] flex items-center gap-3">
+            <h1 className="text-4xl font-bold text-[#0F172A] dark:text-white flex items-center gap-3">
               <RefreshCcw className="w-10 h-10 text-[#059669]" />
               Image Converter
             </h1>
-            <p className="text-xl text-[#475569] mt-3 max-w-2xl">
+            <p className="text-xl text-[#475569] dark:text-gray-400 mt-3 max-w-2xl">
               Convert images between JPG, PNG, WEBP, GIF, ICO, and AVIF instantly within your browser.
             </p>
           </div>
 
           <div 
             className={`
-              bg-white border-2 border-dashed rounded-3xl p-16 md:p-24 text-center cursor-pointer shadow-sm group transition-all
-              ${isDragging ? 'border-[#059669] bg-[#ECFDF5]/50 scale-[1.02]' : 'border-[#CBD5E1] hover:border-[#059669] hover:shadow-md'}
+              bg-white dark:bg-[#0A0A0A] border-2 border-dashed rounded-3xl p-16 md:p-24 text-center cursor-pointer shadow-sm group transition-all
+              ${isDragging ? 'border-[#059669] bg-[#ECFDF5]/50 dark:bg-emerald-900/20 scale-[1.02]' : 'border-[#CBD5E1] dark:border-emerald-900 hover:border-[#059669] dark:hover:border-emerald-500 hover:shadow-md'}
             `}
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
             onClick={() => fileInputRef.current?.click()}
           >
-            <div className="w-24 h-24 bg-[#ECFDF5] rounded-full flex items-center justify-center mx-auto mb-8 group-hover:scale-110 transition-transform duration-300">
-              <Upload className="w-12 h-12 text-[#059669]" />
+            <div className="w-24 h-24 bg-[#ECFDF5] dark:bg-emerald-900/20 rounded-full flex items-center justify-center mx-auto mb-8 group-hover:scale-110 transition-transform duration-300">
+              <Upload className="w-12 h-12 text-[#059669] dark:text-emerald-400" />
             </div>
-            <h3 className="text-3xl font-bold text-[#0F172A] mb-4">Upload Image</h3>
-            <p className="text-lg text-[#64748B] mb-8">
+            <h3 className="text-3xl font-bold text-[#0F172A] dark:text-white mb-4">Upload Image</h3>
+            <p className="text-lg text-[#64748B] dark:text-gray-400 mb-8">
               Drag & drop (JPG, PNG, WEBP, GIF, BMP, AVIF)
             </p>
             <button className="bg-[#059669] text-white px-10 py-4 rounded-xl font-bold text-lg hover:bg-[#047857] transition-all shadow-lg hover:shadow-xl hover:-translate-y-1">
@@ -263,7 +260,7 @@ const ImageConverter: React.FC = () => {
           
           <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
              {['JPG', 'PNG', 'WEBP', 'GIF', 'ICO', 'AVIF', 'BMP'].map(fmt => (
-                <div key={fmt} className="bg-white p-4 rounded-xl border border-gray-100 shadow-sm text-center font-bold text-gray-500">
+                <div key={fmt} className="bg-white dark:bg-[#0A0A0A] p-4 rounded-xl border border-gray-100 dark:border-emerald-900 shadow-sm text-center font-bold text-gray-500 dark:text-gray-400 hover:border-[#059669] transition-colors">
                     {fmt}
                 </div>
              ))}
@@ -273,23 +270,19 @@ const ImageConverter: React.FC = () => {
     );
   }
 
-  // ----------------------------------------------------------------------
-  // VIEW: CONVERTER INTERFACE
-  // ----------------------------------------------------------------------
   return (
-    <div className="min-h-screen bg-[#F8FAFC] py-16 px-6 lg:px-12">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#020202] py-16 px-6 lg:px-12">
       <div className="max-w-6xl mx-auto">
-        {/* Header */}
         <div className="flex justify-between items-center mb-8">
           <div className="flex items-center gap-4">
-            <Link to="/" className="p-2 rounded-xl hover:bg-white hover:shadow-sm transition-all text-[#475569]">
+            <Link to="/" className="p-2 rounded-xl hover:bg-white dark:hover:bg-[#0A0A0A] hover:shadow-sm transition-all text-[#475569] dark:text-gray-400">
               <ArrowLeft className="w-6 h-6" />
             </Link>
-            <h1 className="text-3xl font-bold text-[#0F172A]">Convert Image</h1>
+            <h1 className="text-3xl font-bold text-[#0F172A] dark:text-white">Convert Image</h1>
           </div>
           <button 
             onClick={() => setFile(null)}
-            className="text-[#475569] hover:text-[#EF4444] font-medium text-base px-4 py-2 rounded-lg hover:bg-red-50 transition-colors"
+            className="text-[#475569] dark:text-gray-400 hover:text-[#EF4444] font-medium text-base px-4 py-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
           >
             Remove Image
           </button>
@@ -297,35 +290,32 @@ const ImageConverter: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             
-            {/* Left Column: Input & Settings */}
             <div className="lg:col-span-1 space-y-6">
-                {/* Input File Info */}
-                <div className="bg-white p-6 rounded-2xl border border-[#E5E7EB] shadow-sm">
+                <div className="bg-white dark:bg-[#0A0A0A] p-6 rounded-2xl border border-[#E5E7EB] dark:border-emerald-900 shadow-sm">
                     <div className="flex items-center gap-4">
-                        <div className="relative w-16 h-16 bg-gray-100 rounded-lg overflow-hidden border border-gray-200">
+                        <div className="relative w-16 h-16 bg-gray-100 dark:bg-[#111] rounded-lg overflow-hidden border border-gray-200 dark:border-emerald-900">
                              {previewUrl && <img src={previewUrl} className="w-full h-full object-cover" alt="preview" />}
                         </div>
                         <div className="overflow-hidden">
-                            <h3 className="font-bold text-[#0F172A] truncate w-full" title={file.name}>{file.name}</h3>
+                            <h3 className="font-bold text-[#0F172A] dark:text-white truncate w-full" title={file.name}>{file.name}</h3>
                             <div className="flex items-center gap-2 mt-1">
-                                <span className="text-xs font-bold bg-gray-100 text-gray-600 px-2 py-0.5 rounded uppercase">
+                                <span className="text-xs font-bold bg-gray-100 dark:bg-[#111] text-gray-600 dark:text-gray-400 px-2 py-0.5 rounded uppercase">
                                     {file.type.split('/')[1] || 'UNK'}
                                 </span>
-                                <span className="text-sm text-[#64748B]">{formatFileSize(file.size)}</span>
+                                <span className="text-sm text-[#64748B] dark:text-gray-500">{formatFileSize(file.size)}</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                {/* Conversion Settings */}
-                <div className="bg-white p-6 rounded-2xl border border-[#E5E7EB] shadow-sm">
-                    <h3 className="font-bold text-[#0F172A] mb-5 flex items-center gap-2">
+                <div className="bg-white dark:bg-[#0A0A0A] p-6 rounded-2xl border border-[#E5E7EB] dark:border-emerald-900 shadow-sm">
+                    <h3 className="font-bold text-[#0F172A] dark:text-white mb-5 flex items-center gap-2">
                         <Settings2 className="w-5 h-5 text-[#059669]" /> Conversion Settings
                     </h3>
                     
                     <div className="space-y-5">
                         <div>
-                            <label className="block text-sm font-semibold text-[#64748B] mb-2 uppercase tracking-wide">Target Format</label>
+                            <label className="block text-sm font-semibold text-[#64748B] dark:text-gray-400 mb-2 uppercase tracking-wide">Target Format</label>
                             <div className="grid grid-cols-3 gap-2">
                                 {['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif', 'image/bmp', 'image/x-icon'].map((fmt) => (
                                     <button
@@ -333,8 +323,8 @@ const ImageConverter: React.FC = () => {
                                         onClick={() => setTargetFormat(fmt as any)}
                                         className={`py-3 px-1 rounded-xl text-xs font-bold border transition-all ${
                                             targetFormat === fmt 
-                                            ? 'border-[#059669] bg-[#ECFDF5] text-[#059669]' 
-                                            : 'border-[#E2E8F0] text-gray-600 hover:border-[#059669] hover:bg-gray-50'
+                                            ? 'border-[#059669] bg-[#ECFDF5] dark:bg-emerald-900/30 text-[#059669]' 
+                                            : 'border-[#E2E8F0] dark:border-emerald-900 text-gray-600 dark:text-gray-400 hover:border-[#059669]'
                                         }`}
                                     >
                                         {getFormatLabel(fmt)}
@@ -351,7 +341,7 @@ const ImageConverter: React.FC = () => {
                         {(targetFormat === 'image/jpeg' || targetFormat === 'image/webp') && (
                             <div>
                                 <div className="flex justify-between items-center mb-2">
-                                    <label className="text-sm font-semibold text-[#64748B] uppercase tracking-wide">Quality</label>
+                                    <label className="text-sm font-semibold text-[#64748B] dark:text-gray-400 uppercase tracking-wide">Quality</label>
                                     <span className="text-[#059669] font-bold">{quality}%</span>
                                 </div>
                                 <input 
@@ -360,7 +350,7 @@ const ImageConverter: React.FC = () => {
                                     max="100" 
                                     value={quality} 
                                     onChange={(e) => setQuality(parseInt(e.target.value))}
-                                    className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#059669]"
+                                    className="w-full h-2 bg-gray-200 dark:bg-gray-800 rounded-lg appearance-none cursor-pointer accent-[#059669]"
                                 />
                             </div>
                         )}
@@ -368,7 +358,7 @@ const ImageConverter: React.FC = () => {
                         <button 
                             onClick={handleConvert}
                             disabled={isConverting}
-                            className="w-full bg-[#0F172A] text-white py-4 rounded-xl font-bold text-lg hover:bg-black transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                            className="w-full bg-[#0F172A] dark:bg-white text-white dark:text-[#0F172A] py-4 rounded-xl font-bold text-lg hover:bg-black dark:hover:bg-gray-200 transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
                         >
                             {isConverting ? (
                                 <>
@@ -384,28 +374,25 @@ const ImageConverter: React.FC = () => {
                 </div>
             </div>
 
-            {/* Right Column: Preview & Result */}
             <div className="lg:col-span-2">
-                <div className="bg-white rounded-3xl border border-[#E5E7EB] shadow-sm p-8 min-h-[500px] flex flex-col">
+                <div className="bg-white dark:bg-[#0A0A0A] rounded-3xl border border-[#E5E7EB] dark:border-emerald-900 shadow-sm p-8 min-h-[500px] flex flex-col">
                     
                     {!convertedUrl ? (
-                         // Preview State
                          <div className="flex-grow flex flex-col items-center justify-center text-center opacity-50">
-                             <FileBox className="w-24 h-24 text-gray-300 mb-4" />
-                             <h3 className="text-xl font-bold text-gray-400">Ready to Convert</h3>
-                             <p className="text-gray-400">Select {getFormatLabel(targetFormat)} and click Convert Now</p>
+                             <FileBox className="w-24 h-24 text-gray-300 dark:text-gray-700 mb-4" />
+                             <h3 className="text-xl font-bold text-gray-400 dark:text-gray-500">Ready to Convert</h3>
+                             <p className="text-gray-400 dark:text-gray-600">Select {getFormatLabel(targetFormat)} and click Convert Now</p>
                          </div>
                     ) : (
-                        // Result State
                         <div className="animate-fade-in flex-grow flex flex-col">
-                            <div className="flex items-center justify-between mb-6 bg-green-50 p-4 rounded-xl border border-green-100">
+                            <div className="flex items-center justify-between mb-6 bg-green-50 dark:bg-emerald-900/20 p-4 rounded-xl border border-green-100 dark:border-emerald-900/50">
                                 <div className="flex items-center gap-3">
                                     <div className="bg-[#059669] p-2 rounded-full text-white">
                                         <CheckCircle2 className="w-6 h-6" />
                                     </div>
                                     <div>
-                                        <h3 className="font-bold text-[#065F46]">Conversion Successful</h3>
-                                        <p className="text-sm text-[#064E3B]">
+                                        <h3 className="font-bold text-[#065F46] dark:text-emerald-400">Conversion Successful</h3>
+                                        <p className="text-sm text-[#064E3B] dark:text-emerald-300">
                                             Converted to {getFormatLabel(targetFormat)} • {formatFileSize(convertedSize)}
                                         </p>
                                     </div>
@@ -418,7 +405,7 @@ const ImageConverter: React.FC = () => {
                                 </button>
                             </div>
 
-                            <div className="flex-grow bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] bg-gray-50 rounded-2xl border border-gray-200 flex items-center justify-center p-8 overflow-hidden relative">
+                            <div className="flex-grow bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] bg-gray-50 dark:bg-[#111] rounded-2xl border border-gray-200 dark:border-emerald-900/50 flex items-center justify-center p-8 overflow-hidden relative">
                                 <img 
                                     src={convertedUrl} 
                                     alt="Converted Result" 
@@ -430,10 +417,9 @@ const ImageConverter: React.FC = () => {
 
                 </div>
                 
-                {/* Info Box */}
-                <div className="mt-6 bg-blue-50 p-4 rounded-xl border border-blue-100 flex items-start gap-3">
-                    <AlertCircle className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                    <p className="text-sm text-blue-800">
+                <div className="mt-6 bg-blue-50 dark:bg-blue-900/10 p-4 rounded-xl border border-blue-100 dark:border-blue-900/30 flex items-start gap-3">
+                    <AlertCircle className="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5" />
+                    <p className="text-sm text-blue-800 dark:text-blue-300">
                         <strong>Privacy Note:</strong> Your images are processed entirely within your browser. They are never uploaded to any server, ensuring 100% privacy.
                     </p>
                 </div>

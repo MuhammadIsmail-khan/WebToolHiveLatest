@@ -70,7 +70,7 @@ const PreviewCard = ({
   label, 
   icon: Icon 
 }: { type: string, content: string | null, label: string, icon: any }) => (
-  <div className="bg-[#E2E8F0] rounded-2xl border border-[#CBD5E1] p-1 h-full min-h-[400px] flex flex-col relative overflow-hidden shadow-inner">
+  <div className="bg-[#E2E8F0] dark:bg-[#0A0A0A] rounded-2xl border border-[#CBD5E1] dark:border-emerald-900 p-1 h-full min-h-[400px] flex flex-col relative overflow-hidden shadow-inner dark:shadow-none">
      <div className="absolute top-4 left-4 bg-black/60 backdrop-blur text-white px-3 py-1 rounded-full text-xs font-bold z-10 flex items-center gap-2">
        {Icon && <Icon className="w-3 h-3" />} {label}
      </div>
@@ -92,30 +92,30 @@ const PreviewCard = ({
         )}
 
         {type === 'text' && content && (
-            <div className="bg-white w-[85%] h-[350px] p-6 shadow-xl rounded-lg overflow-hidden relative z-0 text-left">
-                <div className="text-[10px] font-mono text-gray-400 mb-2 border-b pb-2">Text Preview</div>
-                <pre className="text-xs text-gray-600 font-mono whitespace-pre-wrap break-words h-full overflow-y-auto pb-8">
+            <div className="bg-white dark:bg-[#111] w-[85%] h-[350px] p-6 shadow-xl rounded-lg overflow-hidden relative z-0 text-left">
+                <div className="text-[10px] font-mono text-gray-400 mb-2 border-b border-gray-200 dark:border-gray-800 pb-2">Text Preview</div>
+                <pre className="text-xs text-gray-600 dark:text-gray-300 font-mono whitespace-pre-wrap break-words h-full overflow-y-auto pb-8">
                     {content}
                 </pre>
             </div>
         )}
 
         {type === 'office' && (
-            <div className="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-center justify-center border border-gray-100 max-w-sm w-full mx-4 z-0">
-                <div className="w-20 h-20 bg-blue-50 rounded-2xl flex items-center justify-center mb-6">
+            <div className="bg-white dark:bg-[#111] p-8 rounded-2xl shadow-xl flex flex-col items-center justify-center border border-gray-100 dark:border-emerald-900/50 max-w-sm w-full mx-4 z-0">
+                <div className="w-20 h-20 bg-blue-50 dark:bg-blue-900/20 rounded-2xl flex items-center justify-center mb-6">
                     {content && (content.endsWith('xlsx') || content.endsWith('xls')) ? (
-                        <FileSpreadsheet className="w-10 h-10 text-green-600" />
+                        <FileSpreadsheet className="w-10 h-10 text-green-600 dark:text-green-400" />
                     ) : content && (content.endsWith('pptx') || content.endsWith('ppt')) ? (
-                        <Presentation className="w-10 h-10 text-orange-600" />
+                        <Presentation className="w-10 h-10 text-orange-600 dark:text-orange-400" />
                     ) : (
-                        <FileText className="w-10 h-10 text-blue-600" />
+                        <FileText className="w-10 h-10 text-blue-600 dark:text-blue-400" />
                     )}
                 </div>
-                <h3 className="text-lg font-bold text-gray-800 mb-1 text-center break-all line-clamp-2 px-2">
+                <h3 className="text-lg font-bold text-gray-800 dark:text-white mb-1 text-center break-all line-clamp-2 px-2">
                   {content}
                 </h3>
-                <p className="text-sm text-gray-500 mb-6">Document ready for conversion</p>
-                <div className="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">Document ready for conversion</p>
+                <div className="w-full h-1.5 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
                     <div className="h-full bg-blue-500 w-full animate-pulse"></div>
                 </div>
                 <div className="mt-2 text-xs text-gray-400 font-medium">Preview available after download</div>
@@ -123,7 +123,7 @@ const PreviewCard = ({
         )}
 
         {type === 'none' && (
-           <div className="flex flex-col items-center justify-center text-gray-400 z-0">
+           <div className="flex flex-col items-center justify-center text-gray-400 dark:text-gray-600 z-0">
                <FileIcon className="w-20 h-20 mb-4 opacity-20" />
                <p className="text-sm font-medium">No preview available</p>
                <p className="text-xs opacity-70">for this file type</p>
@@ -405,36 +405,36 @@ const DocumentConverter: React.FC = () => {
   // ----------------------------------------------------------------------
   if (!file) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] py-16 px-6 lg:px-12">
+      <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#020202] py-16 px-6 lg:px-12">
         <div className="max-w-5xl mx-auto">
           <div className="mb-10 text-center md:text-left">
-            <Link to="/" className="inline-flex items-center text-[#475569] hover:text-[#059669] transition-colors mb-4 font-medium">
+            <Link to="/" className="inline-flex items-center text-[#475569] dark:text-gray-400 hover:text-[#059669] transition-colors mb-4 font-medium">
               <ArrowLeft className="w-5 h-5 mr-2" /> Back to Home
             </Link>
-            <h1 className="text-4xl font-bold text-[#0F172A] flex items-center gap-3">
+            <h1 className="text-4xl font-bold text-[#0F172A] dark:text-white flex items-center gap-3">
               <FileType2 className="w-10 h-10 text-[#059669]" />
               Document Converter
             </h1>
-            <p className="text-xl text-[#475569] mt-3 max-w-2xl">
+            <p className="text-xl text-[#475569] dark:text-gray-400 mt-3 max-w-2xl">
               Convert between PDF, Word, Excel, PowerPoint, Text, and more securely.
             </p>
           </div>
 
           <div 
             className={`
-              bg-white border-2 border-dashed rounded-3xl p-16 md:p-24 text-center cursor-pointer shadow-sm group transition-all
-              ${isDragging ? 'border-[#059669] bg-[#ECFDF5]/50 scale-[1.02]' : 'border-[#CBD5E1] hover:border-[#059669] hover:shadow-md'}
+              bg-white dark:bg-[#0A0A0A] border-2 border-dashed rounded-3xl p-16 md:p-24 text-center cursor-pointer shadow-sm group transition-all
+              ${isDragging ? 'border-[#059669] bg-[#ECFDF5]/50 dark:bg-emerald-900/20 scale-[1.02]' : 'border-[#CBD5E1] dark:border-emerald-900 hover:border-[#059669] dark:hover:border-emerald-500 hover:shadow-md'}
             `}
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
             onClick={() => fileInputRef.current?.click()}
           >
-            <div className="w-24 h-24 bg-[#ECFDF5] rounded-full flex items-center justify-center mx-auto mb-8 group-hover:scale-110 transition-transform duration-300">
-              <Upload className="w-12 h-12 text-[#059669]" />
+            <div className="w-24 h-24 bg-[#ECFDF5] dark:bg-emerald-900/20 rounded-full flex items-center justify-center mx-auto mb-8 group-hover:scale-110 transition-transform duration-300">
+              <Upload className="w-12 h-12 text-[#059669] dark:text-emerald-400" />
             </div>
-            <h3 className="text-3xl font-bold text-[#0F172A] mb-4">Upload Document</h3>
-            <p className="text-lg text-[#64748B] mb-8">
+            <h3 className="text-3xl font-bold text-[#0F172A] dark:text-white mb-4">Upload Document</h3>
+            <p className="text-lg text-[#64748B] dark:text-gray-400 mb-8">
               Drag & drop (PDF, DOCX, XLSX, PPTX, TXT, MD)
             </p>
             <button className="bg-[#059669] text-white px-10 py-4 rounded-xl font-bold text-lg hover:bg-[#047857] transition-all shadow-lg hover:shadow-xl hover:-translate-y-1">
@@ -450,7 +450,7 @@ const DocumentConverter: React.FC = () => {
           
           <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
              {['PDF → Word', 'Word → PDF', 'Excel → PDF', 'PPT → PDF'].map(label => (
-                <div key={label} className="bg-white p-4 rounded-xl border border-gray-100 shadow-sm font-bold text-gray-500 hover:text-[#059669] transition-colors">
+                <div key={label} className="bg-white dark:bg-[#0A0A0A] p-4 rounded-xl border border-gray-100 dark:border-emerald-900 shadow-sm font-bold text-gray-500 dark:text-gray-400 hover:text-[#059669] dark:hover:text-[#34D399] transition-colors">
                     {label}
                 </div>
              ))}
@@ -464,18 +464,18 @@ const DocumentConverter: React.FC = () => {
   // VIEW: CONVERTER (Main)
   // ----------------------------------------------------------------------
   return (
-    <div className="min-h-screen bg-[#F8FAFC] py-16 px-6 lg:px-12">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#020202] py-16 px-6 lg:px-12">
       <div className="max-w-6xl mx-auto">
         <div className="flex justify-between items-center mb-8">
           <div className="flex items-center gap-4">
-            <Link to="/" className="p-2 rounded-xl hover:bg-white hover:shadow-sm transition-all text-[#475569]">
+            <Link to="/" className="p-2 rounded-xl hover:bg-white dark:hover:bg-[#0A0A0A] hover:shadow-sm transition-all text-[#475569] dark:text-gray-400">
               <ArrowLeft className="w-6 h-6" />
             </Link>
-            <h1 className="text-3xl font-bold text-[#0F172A]">Convert Document</h1>
+            <h1 className="text-3xl font-bold text-[#0F172A] dark:text-white">Convert Document</h1>
           </div>
           <button 
             onClick={() => setFile(null)}
-            className="text-[#475569] hover:text-[#EF4444] font-medium text-base px-4 py-2 rounded-lg hover:bg-red-50 transition-colors"
+            className="text-[#475569] dark:text-gray-400 hover:text-[#EF4444] font-medium text-base px-4 py-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
           >
             Remove File
           </button>
@@ -485,20 +485,20 @@ const DocumentConverter: React.FC = () => {
             
             {/* SETTINGS CARD */}
             <div className="lg:col-span-1 space-y-6">
-                <div className="bg-white p-6 rounded-2xl border border-[#E5E7EB] shadow-sm">
+                <div className="bg-white dark:bg-[#0A0A0A] p-6 rounded-2xl border border-[#E5E7EB] dark:border-emerald-900 shadow-sm">
                     <div className="flex items-center gap-4 mb-6">
-                        <div className="p-3 bg-gray-100 rounded-xl">
-                             <SourceIcon className="w-8 h-8 text-gray-600" />
+                        <div className="p-3 bg-gray-100 dark:bg-[#111] rounded-xl">
+                             <SourceIcon className="w-8 h-8 text-gray-600 dark:text-gray-400" />
                         </div>
                         <div className="overflow-hidden">
-                            <h3 className="font-bold text-[#0F172A] truncate w-full" title={file.name}>{file.name}</h3>
-                            <div className="text-sm text-[#64748B]">{(file.size / 1024).toFixed(1)} KB</div>
+                            <h3 className="font-bold text-[#0F172A] dark:text-white truncate w-full" title={file.name}>{file.name}</h3>
+                            <div className="text-sm text-[#64748B] dark:text-gray-500">{(file.size / 1024).toFixed(1)} KB</div>
                         </div>
                     </div>
                     
                     <div className="space-y-4">
                         <div>
-                            <label className="text-xs font-bold text-[#64748B] uppercase mb-2 block">Convert To</label>
+                            <label className="text-xs font-bold text-[#64748B] dark:text-gray-400 uppercase mb-2 block">Convert To</label>
                             {sourceFormat && CONVERSION_MAP[sourceFormat] ? (
                                 <div className="grid grid-cols-2 gap-2">
                                     {CONVERSION_MAP[sourceFormat].map(fmt => (
@@ -507,8 +507,8 @@ const DocumentConverter: React.FC = () => {
                                             onClick={() => setTargetFormat(fmt)}
                                             className={`py-3 px-2 rounded-xl text-sm font-bold border transition-all flex items-center justify-center gap-2 ${
                                                 targetFormat === fmt 
-                                                ? 'border-[#059669] bg-[#ECFDF5] text-[#059669]' 
-                                                : 'border-[#E2E8F0] text-gray-600 hover:border-[#059669]'
+                                                ? 'border-[#059669] bg-[#ECFDF5] dark:bg-emerald-900/30 text-[#059669]' 
+                                                : 'border-[#E2E8F0] dark:border-emerald-900 text-gray-600 dark:text-gray-400 hover:border-[#059669] dark:hover:border-emerald-500'
                                             }`}
                                         >
                                             {fmt.toUpperCase()}
@@ -516,7 +516,7 @@ const DocumentConverter: React.FC = () => {
                                     ))}
                                 </div>
                             ) : (
-                                <div className="text-red-500 text-sm bg-red-50 p-3 rounded-lg">
+                                <div className="text-red-500 text-sm bg-red-50 dark:bg-red-900/20 p-3 rounded-lg">
                                     Format not supported for conversion yet.
                                 </div>
                             )}
@@ -525,7 +525,7 @@ const DocumentConverter: React.FC = () => {
                         <button 
                             onClick={performConversion}
                             disabled={!targetFormat || isConverting}
-                            className="w-full bg-[#0F172A] text-white py-4 rounded-xl font-bold text-lg hover:bg-black transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed mt-4"
+                            className="w-full bg-[#0F172A] dark:bg-white text-white dark:text-[#0F172A] py-4 rounded-xl font-bold text-lg hover:bg-black dark:hover:bg-gray-200 transition-all shadow-md flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed mt-4"
                         >
                             {isConverting ? (
                                 <>
@@ -553,10 +553,10 @@ const DocumentConverter: React.FC = () => {
                 )}
 
                 {isConverting && (
-                    <div className="bg-white rounded-3xl border border-[#E5E7EB] shadow-sm p-8 min-h-[400px] flex flex-col items-center justify-center text-center">
+                    <div className="bg-white dark:bg-[#0A0A0A] rounded-3xl border border-[#E5E7EB] dark:border-emerald-900 shadow-sm p-8 min-h-[400px] flex flex-col items-center justify-center text-center">
                          <div className="relative w-24 h-24 mx-auto mb-8">
                             <svg className="w-full h-full transform -rotate-90">
-                                <circle cx="48" cy="48" r="40" stroke="#F1F5F9" strokeWidth="8" fill="none" />
+                                <circle cx="48" cy="48" r="40" className="stroke-[#F1F5F9] dark:stroke-[#222222]" strokeWidth="8" fill="none" />
                                 <circle 
                                     cx="48" cy="48" r="40" stroke="#059669" strokeWidth="8" fill="none" 
                                     strokeDasharray="251.2" strokeDashoffset={251.2 * (1 - progress / 100)}
@@ -567,30 +567,30 @@ const DocumentConverter: React.FC = () => {
                                 {progress}%
                             </div>
                         </div>
-                        <h3 className="text-2xl font-bold text-[#0F172A] mb-2">Converting Document...</h3>
-                        <p className="text-[#64748B]">Please wait while we process your file.</p>
+                        <h3 className="text-2xl font-bold text-[#0F172A] dark:text-white mb-2">Converting Document...</h3>
+                        <p className="text-[#64748B] dark:text-gray-400">Please wait while we process your file.</p>
                     </div>
                 )}
 
                 {isSuccess && (
-                     <div className="bg-white rounded-3xl border border-[#E5E7EB] shadow-sm p-8 min-h-[400px] flex flex-col items-center justify-center text-center">
+                     <div className="bg-white dark:bg-[#0A0A0A] rounded-3xl border border-[#E5E7EB] dark:border-emerald-900 shadow-sm p-8 min-h-[400px] flex flex-col items-center justify-center text-center">
                         <div className="w-full max-w-md animate-fade-in-up">
-                            <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                            <div className="w-20 h-20 bg-green-100 dark:bg-emerald-900/30 rounded-full flex items-center justify-center mx-auto mb-6">
                                 <CheckCircle2 className="w-10 h-10 text-[#059669]" />
                             </div>
-                            <h3 className="text-3xl font-bold text-[#0F172A] mb-2">Success!</h3>
-                            <p className="text-[#64748B] mb-8">
+                            <h3 className="text-3xl font-bold text-[#0F172A] dark:text-white mb-2">Success!</h3>
+                            <p className="text-[#64748B] dark:text-gray-400 mb-8">
                                 Your file has been converted to <strong>{FORMAT_LABELS[targetFormat!]}</strong>.
                             </p>
                             
                             {/* Result Preview (Simplified for Demo) */}
-                            <div className="bg-gray-50 p-6 rounded-xl border border-gray-200 mb-8 flex items-center gap-4 text-left">
-                                <div className="p-4 bg-white rounded-lg shadow-sm border border-gray-100">
+                            <div className="bg-gray-50 dark:bg-[#111] p-6 rounded-xl border border-gray-200 dark:border-emerald-900/30 mb-8 flex items-center gap-4 text-left">
+                                <div className="p-4 bg-white dark:bg-[#222] rounded-lg shadow-sm border border-gray-100 dark:border-emerald-900/20">
                                     {TargetIcon && <TargetIcon className="w-8 h-8 text-[#059669]" />}
                                 </div>
                                 <div>
-                                    <div className="font-bold text-[#0F172A]">converted-file{FORMAT_EXTENSIONS[targetFormat!]}</div>
-                                    <div className="text-sm text-gray-500">Ready for download</div>
+                                    <div className="font-bold text-[#0F172A] dark:text-white">converted-file{FORMAT_EXTENSIONS[targetFormat!]}</div>
+                                    <div className="text-sm text-gray-500 dark:text-gray-400">Ready for download</div>
                                 </div>
                             </div>
 
@@ -603,7 +603,7 @@ const DocumentConverter: React.FC = () => {
                             </button>
 
                             {isSimulation && (
-                                <div className="mt-6 p-4 bg-blue-50 rounded-xl text-sm text-blue-800 flex items-start gap-3 border border-blue-100 text-left">
+                                <div className="mt-6 p-4 bg-blue-50 dark:bg-blue-900/10 rounded-xl text-sm text-blue-800 dark:text-blue-300 flex items-start gap-3 border border-blue-100 dark:border-blue-900/30 text-left">
                                     <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
                                     <p>
                                         <strong>Demo Mode:</strong> Heavy conversions (like PDF to Word) are simulated. The downloaded file is a placeholder. Real conversions work for Text/Markdown → PDF.

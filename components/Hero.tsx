@@ -12,7 +12,7 @@ const Hero: React.FC = () => {
 
       <div className="relative max-w-screen-2xl mx-auto px-6 lg:px-12 text-center z-10">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm mb-10 animate-fade-in-up">
-          <Sparkles className="w-6 h-6 text-[#34D399]" />
+          <Sparkles className="w-5 h-5 text-[#34D399]" />
           <span className="text-base font-medium text-white/90">New: AI-Powered PDF Assistant</span>
         </div>
 

@@ -27,32 +27,32 @@ const LoanCalculator: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] py-16 px-6 lg:px-12">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#020202] py-16 px-6 lg:px-12">
       <div className="max-w-2xl mx-auto">
         <div className="mb-10 text-center">
-          <Link to="/" className="inline-flex items-center text-[#475569] hover:text-[#059669] transition-colors mb-4 font-medium">
+          <Link to="/" className="inline-flex items-center text-[#475569] dark:text-gray-400 hover:text-[#059669] transition-colors mb-4 font-medium">
             <ArrowLeft className="w-5 h-5 mr-2" /> Back to Home
           </Link>
-          <h1 className="text-4xl font-bold text-[#0F172A] flex items-center justify-center gap-3">
+          <h1 className="text-4xl font-bold text-[#0F172A] dark:text-white flex items-center justify-center gap-3">
             <DollarSign className="w-10 h-10 text-[#059669]" />
             Loan Calculator
           </h1>
-          <p className="text-lg text-[#64748B] mt-3">Estimate your monthly loan payments.</p>
+          <p className="text-lg text-[#64748B] dark:text-gray-400 mt-3">Estimate your monthly loan payments.</p>
         </div>
 
-        <div className="bg-white rounded-3xl shadow-sm border border-[#E5E7EB] p-8 md:p-12">
+        <div className="bg-white dark:bg-[#0A0A0A] rounded-3xl shadow-sm border border-[#E5E7EB] dark:border-emerald-900 p-8 md:p-12">
           <div className="space-y-5">
             <div>
-              <label className="block text-sm font-semibold text-[#0F172A] mb-2">Loan Amount</label>
-              <input type="number" value={amount} onChange={e => setAmount(e.target.value)} className="w-full border border-[#E2E8F0] rounded-xl px-4 py-3 text-lg focus:ring-2 focus:ring-[#059669] outline-none" placeholder="e.g. 50000" />
+              <label className="block text-sm font-semibold text-[#0F172A] dark:text-white mb-2">Loan Amount</label>
+              <input type="number" value={amount} onChange={e => setAmount(e.target.value)} className="w-full border border-[#E2E8F0] dark:border-emerald-900 rounded-xl px-4 py-3 text-lg focus:ring-2 focus:ring-[#059669] outline-none bg-white dark:bg-[#111] text-[#0F172A] dark:text-white" placeholder="e.g. 50000" />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-[#0F172A] mb-2">Interest Rate (%)</label>
-              <input type="number" value={rate} onChange={e => setRate(e.target.value)} className="w-full border border-[#E2E8F0] rounded-xl px-4 py-3 text-lg focus:ring-2 focus:ring-[#059669] outline-none" placeholder="e.g. 5.5" />
+              <label className="block text-sm font-semibold text-[#0F172A] dark:text-white mb-2">Interest Rate (%)</label>
+              <input type="number" value={rate} onChange={e => setRate(e.target.value)} className="w-full border border-[#E2E8F0] dark:border-emerald-900 rounded-xl px-4 py-3 text-lg focus:ring-2 focus:ring-[#059669] outline-none bg-white dark:bg-[#111] text-[#0F172A] dark:text-white" placeholder="e.g. 5.5" />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-[#0F172A] mb-2">Loan Term (Years)</label>
-              <input type="number" value={years} onChange={e => setYears(e.target.value)} className="w-full border border-[#E2E8F0] rounded-xl px-4 py-3 text-lg focus:ring-2 focus:ring-[#059669] outline-none" placeholder="e.g. 5" />
+              <label className="block text-sm font-semibold text-[#0F172A] dark:text-white mb-2">Loan Term (Years)</label>
+              <input type="number" value={years} onChange={e => setYears(e.target.value)} className="w-full border border-[#E2E8F0] dark:border-emerald-900 rounded-xl px-4 py-3 text-lg focus:ring-2 focus:ring-[#059669] outline-none bg-white dark:bg-[#111] text-[#0F172A] dark:text-white" placeholder="e.g. 5" />
             </div>
 
             <button onClick={calculateLoan} className="w-full bg-[#059669] text-white py-4 rounded-xl font-bold text-lg hover:bg-[#047857] transition-all">
@@ -61,20 +61,20 @@ const LoanCalculator: React.FC = () => {
           </div>
 
           {result && (
-            <div className="mt-8 bg-[#F0FDFA] rounded-2xl p-6 border border-teal-100 animate-fade-in-up">
+            <div className="mt-8 bg-[#F0FDFA] dark:bg-emerald-900/20 rounded-2xl p-6 border border-teal-100 dark:border-emerald-900/50 animate-fade-in-up">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <div className="text-sm text-teal-800 font-semibold mb-1">Monthly Payment</div>
-                  <div className="text-3xl font-bold text-[#0F172A]">${result.emi}</div>
+                  <div className="text-sm text-teal-800 dark:text-emerald-400 font-semibold mb-1">Monthly Payment</div>
+                  <div className="text-3xl font-bold text-[#0F172A] dark:text-white">${result.emi}</div>
                 </div>
                 <div>
-                   <div className="text-sm text-teal-800 font-semibold mb-1">Total Interest</div>
+                   <div className="text-sm text-teal-800 dark:text-emerald-400 font-semibold mb-1">Total Interest</div>
                    <div className="text-xl font-bold text-[#059669]">${result.totalInterest}</div>
                 </div>
-                <div className="md:col-span-2 pt-4 border-t border-teal-200">
+                <div className="md:col-span-2 pt-4 border-t border-teal-200 dark:border-emerald-900/50">
                   <div className="flex justify-between items-center">
-                    <span className="font-bold text-[#0F172A]">Total Amount Payable</span>
-                    <span className="font-bold text-xl text-[#0F172A]">${result.totalPayment}</span>
+                    <span className="font-bold text-[#0F172A] dark:text-white">Total Amount Payable</span>
+                    <span className="font-bold text-xl text-[#0F172A] dark:text-white">${result.totalPayment}</span>
                   </div>
                 </div>
               </div>

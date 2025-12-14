@@ -126,25 +126,25 @@ const ImageResizer: React.FC = () => {
 
   if (!imageFile) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] py-16 px-6 lg:px-12">
+      <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#020202] py-16 px-6 lg:px-12">
         <div className="max-w-5xl mx-auto">
           <div className="mb-10 text-center md:text-left">
-            <Link to="/" className="inline-flex items-center text-[#475569] hover:text-[#059669] transition-colors mb-4 font-medium">
+            <Link to="/" className="inline-flex items-center text-[#475569] dark:text-gray-400 hover:text-[#059669] transition-colors mb-4 font-medium">
               <ArrowLeft className="w-5 h-5 mr-2" /> Back to Home
             </Link>
-            <h1 className="text-4xl font-bold text-[#0F172A]">Image Resizer & Editor</h1>
-            <p className="text-xl text-[#475569] mt-3 max-w-2xl">Resize images instantly or use AI to creatively edit them with professional quality.</p>
+            <h1 className="text-4xl font-bold text-[#0F172A] dark:text-white">Image Resizer & Editor</h1>
+            <p className="text-xl text-[#475569] dark:text-gray-400 mt-3 max-w-2xl">Resize images instantly or use AI to creatively edit them with professional quality.</p>
           </div>
 
           <div 
-            className="bg-white border-2 border-dashed border-[#CBD5E1] rounded-3xl p-16 md:p-24 text-center hover:border-[#059669] transition-colors cursor-pointer shadow-sm hover:shadow-md group"
+            className="bg-white dark:bg-[#0A0A0A] border-2 border-dashed border-[#CBD5E1] dark:border-emerald-900 rounded-3xl p-16 md:p-24 text-center hover:border-[#059669] dark:hover:border-emerald-500 transition-colors cursor-pointer shadow-sm hover:shadow-md group"
             onClick={() => fileInputRef.current?.click()}
           >
-            <div className="w-20 h-20 bg-[#ECFDF5] rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
-              <Upload className="w-10 h-10 text-[#059669]" />
+            <div className="w-20 h-20 bg-[#ECFDF5] dark:bg-emerald-900/20 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+              <Upload className="w-10 h-10 text-[#059669] dark:text-emerald-400" />
             </div>
-            <h3 className="text-2xl font-bold text-[#0F172A] mb-3">Upload an Image</h3>
-            <p className="text-lg text-[#64748B] mb-8">Drag and drop or click to browse files</p>
+            <h3 className="text-2xl font-bold text-[#0F172A] dark:text-white mb-3">Upload an Image</h3>
+            <p className="text-lg text-[#64748B] dark:text-gray-400 mb-8">Drag and drop or click to browse files</p>
             <button className="bg-[#059669] text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-[#047857] transition-colors shadow-lg">
               Select Image
             </button>
@@ -162,18 +162,18 @@ const ImageResizer: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] py-12 px-6 lg:px-12">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#020202] py-12 px-6 lg:px-12">
       <div className="max-w-7xl mx-auto">
         <div className="flex justify-between items-center mb-8">
           <div className="flex items-center gap-4">
-            <Link to="/" className="p-2 rounded-xl hover:bg-white hover:shadow-sm transition-all text-[#475569]">
+            <Link to="/" className="p-2 rounded-xl hover:bg-white dark:hover:bg-[#0A0A0A] hover:shadow-sm transition-all text-[#475569] dark:text-gray-400">
               <ArrowLeft className="w-6 h-6" />
             </Link>
-            <h1 className="text-3xl font-bold text-[#0F172A]">Edit Image</h1>
+            <h1 className="text-3xl font-bold text-[#0F172A] dark:text-white">Edit Image</h1>
           </div>
           <button 
             onClick={() => setImageFile(null)}
-            className="text-[#475569] hover:text-[#EF4444] font-medium text-base px-4 py-2 rounded-lg hover:bg-red-50 transition-colors"
+            className="text-[#475569] dark:text-gray-400 hover:text-[#EF4444] font-medium text-base px-4 py-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
           >
             Remove Image
           </button>
@@ -182,13 +182,13 @@ const ImageResizer: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
           {/* Controls Panel */}
           <div className="lg:col-span-1 space-y-6">
-            <div className="bg-white rounded-2xl shadow-sm border border-[#E5E7EB] overflow-hidden">
-              <div className="flex border-b border-[#E5E7EB]">
+            <div className="bg-white dark:bg-[#0A0A0A] rounded-2xl shadow-sm border border-[#E5E7EB] dark:border-emerald-900 overflow-hidden">
+              <div className="flex border-b border-[#E5E7EB] dark:border-emerald-900/50">
                 <button
                   className={`flex-1 py-5 text-base font-semibold flex items-center justify-center gap-2 ${
                     activeTab === 'resize' 
-                      ? 'text-[#059669] border-b-2 border-[#059669] bg-[#ECFDF5]/50' 
-                      : 'text-[#64748B] hover:text-[#0F172A] hover:bg-gray-50'
+                      ? 'text-[#059669] border-b-2 border-[#059669] bg-[#ECFDF5]/50 dark:bg-emerald-900/20' 
+                      : 'text-[#64748B] dark:text-gray-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-gray-50 dark:hover:bg-[#111]'
                   }`}
                   onClick={() => setActiveTab('resize')}
                 >
@@ -197,8 +197,8 @@ const ImageResizer: React.FC = () => {
                 <button
                   className={`flex-1 py-5 text-base font-semibold flex items-center justify-center gap-2 ${
                     activeTab === 'ai' 
-                      ? 'text-[#059669] border-b-2 border-[#059669] bg-[#ECFDF5]/50' 
-                      : 'text-[#64748B] hover:text-[#0F172A] hover:bg-gray-50'
+                      ? 'text-[#059669] border-b-2 border-[#059669] bg-[#ECFDF5]/50 dark:bg-emerald-900/20' 
+                      : 'text-[#64748B] dark:text-gray-400 hover:text-[#0F172A] dark:hover:text-white hover:bg-gray-50 dark:hover:bg-[#111]'
                   }`}
                   onClick={() => setActiveTab('ai')}
                 >
@@ -210,30 +210,30 @@ const ImageResizer: React.FC = () => {
                 {activeTab === 'resize' ? (
                   <div className="space-y-8">
                     <div>
-                      <label className="block text-base font-semibold text-[#0F172A] mb-4">Dimensions</label>
+                      <label className="block text-base font-semibold text-[#0F172A] dark:text-white mb-4">Dimensions</label>
                       <div className="grid grid-cols-2 gap-5">
                         <div>
-                          <label className="text-xs font-medium text-[#64748B] mb-2 block uppercase tracking-wider">Width (px)</label>
+                          <label className="text-xs font-medium text-[#64748B] dark:text-gray-500 mb-2 block uppercase tracking-wider">Width (px)</label>
                           <input
                             type="number"
                             value={width}
                             onChange={handleWidthChange}
-                            className="w-full border border-[#E2E8F0] rounded-xl px-4 py-3 text-lg text-[#0F172A] focus:ring-2 focus:ring-[#059669] focus:border-transparent outline-none bg-gray-50"
+                            className="w-full border border-[#E2E8F0] dark:border-emerald-900 rounded-xl px-4 py-3 text-lg text-[#0F172A] dark:text-white focus:ring-2 focus:ring-[#059669] focus:border-transparent outline-none bg-gray-50 dark:bg-[#111]"
                           />
                         </div>
                         <div>
-                          <label className="text-xs font-medium text-[#64748B] mb-2 block uppercase tracking-wider">Height (px)</label>
+                          <label className="text-xs font-medium text-[#64748B] dark:text-gray-500 mb-2 block uppercase tracking-wider">Height (px)</label>
                           <input
                             type="number"
                             value={height}
                             onChange={handleHeightChange}
-                            className="w-full border border-[#E2E8F0] rounded-xl px-4 py-3 text-lg text-[#0F172A] focus:ring-2 focus:ring-[#059669] focus:border-transparent outline-none bg-gray-50"
+                            className="w-full border border-[#E2E8F0] dark:border-emerald-900 rounded-xl px-4 py-3 text-lg text-[#0F172A] dark:text-white focus:ring-2 focus:ring-[#059669] focus:border-transparent outline-none bg-gray-50 dark:bg-[#111]"
                           />
                         </div>
                       </div>
                       <button 
                         onClick={() => setMaintainAspectRatio(!maintainAspectRatio)}
-                        className={`mt-4 text-sm font-medium flex items-center gap-2 ${maintainAspectRatio ? 'text-[#059669]' : 'text-[#64748B]'}`}
+                        className={`mt-4 text-sm font-medium flex items-center gap-2 ${maintainAspectRatio ? 'text-[#059669]' : 'text-[#64748B] dark:text-gray-400'}`}
                       >
                         {maintainAspectRatio ? <Lock className="w-4 h-4" /> : <Unlock className="w-4 h-4" />}
                         Maintain Aspect Ratio
@@ -241,12 +241,12 @@ const ImageResizer: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-base font-semibold text-[#0F172A] mb-4">Format & Quality</label>
+                      <label className="block text-base font-semibold text-[#0F172A] dark:text-white mb-4">Format & Quality</label>
                       <div className="relative mb-5">
                          <select 
                            value={format}
                            onChange={(e) => setFormat(e.target.value as any)}
-                           className="w-full border border-[#E2E8F0] rounded-xl px-4 py-3 text-[#0F172A] focus:ring-2 focus:ring-[#059669] outline-none appearance-none bg-white"
+                           className="w-full border border-[#E2E8F0] dark:border-emerald-900 rounded-xl px-4 py-3 text-[#0F172A] dark:text-white focus:ring-2 focus:ring-[#059669] outline-none appearance-none bg-white dark:bg-[#111]"
                          >
                            <option value="image/jpeg">JPEG</option>
                            <option value="image/png">PNG</option>
@@ -257,7 +257,7 @@ const ImageResizer: React.FC = () => {
                          </div>
                       </div>
                       
-                      <div className="flex justify-between text-sm font-medium text-[#0F172A] mb-3">
+                      <div className="flex justify-between text-sm font-medium text-[#0F172A] dark:text-white mb-3">
                         <span>Image Quality</span>
                         <span className="text-[#059669]">{quality}%</span>
                       </div>
@@ -267,7 +267,7 @@ const ImageResizer: React.FC = () => {
                         max="100"
                         value={quality}
                         onChange={(e) => setQuality(parseInt(e.target.value))}
-                        className="w-full h-2 bg-[#E2E8F0] rounded-lg appearance-none cursor-pointer accent-[#059669]"
+                        className="w-full h-2 bg-[#E2E8F0] dark:bg-gray-800 rounded-lg appearance-none cursor-pointer accent-[#059669]"
                       />
                     </div>
 
@@ -280,22 +280,22 @@ const ImageResizer: React.FC = () => {
                   </div>
                 ) : (
                   <div className="space-y-6">
-                    <div className="bg-[#ECFDF5] p-5 rounded-2xl border border-[#D1FAE5]">
-                      <h4 className="text-base font-bold text-[#065F46] flex items-center gap-2 mb-2">
+                    <div className="bg-[#ECFDF5] dark:bg-emerald-900/20 p-5 rounded-2xl border border-[#D1FAE5] dark:border-emerald-900/50">
+                      <h4 className="text-base font-bold text-[#065F46] dark:text-emerald-400 flex items-center gap-2 mb-2">
                         <Wand2 className="w-5 h-5" /> AI Powered
                       </h4>
-                      <p className="text-sm text-[#064E3B] leading-relaxed">
+                      <p className="text-sm text-[#064E3B] dark:text-emerald-300 leading-relaxed">
                         Use Gemini AI to transform your image. Describe how you want to change it (e.g., "Make it look like an oil painting", "Add a cyberpunk filter").
                       </p>
                     </div>
 
                     <div>
-                      <label className="block text-base font-semibold text-[#0F172A] mb-3">Describe Changes</label>
+                      <label className="block text-base font-semibold text-[#0F172A] dark:text-white mb-3">Describe Changes</label>
                       <textarea
                         value={aiPrompt}
                         onChange={(e) => setAiPrompt(e.target.value)}
                         placeholder="E.g., Turn this into a sketch..."
-                        className="w-full border border-[#E2E8F0] rounded-xl px-4 py-4 text-[#0F172A] focus:ring-2 focus:ring-[#059669] focus:border-transparent outline-none h-40 resize-none text-base"
+                        className="w-full border border-[#E2E8F0] dark:border-emerald-900 rounded-xl px-4 py-4 text-[#0F172A] dark:text-white focus:ring-2 focus:ring-[#059669] focus:border-transparent outline-none h-40 resize-none text-base bg-white dark:bg-[#111]"
                       />
                     </div>
 
@@ -322,7 +322,7 @@ const ImageResizer: React.FC = () => {
 
           {/* Preview Area */}
           <div className="lg:col-span-2">
-             <div className="bg-[#E2E8F0] rounded-3xl border border-[#CBD5E1] p-2 h-[700px] flex items-center justify-center overflow-hidden relative shadow-inner">
+             <div className="bg-[#E2E8F0] dark:bg-[#0A0A0A] rounded-3xl border border-[#CBD5E1] dark:border-emerald-900 p-2 h-[700px] flex items-center justify-center overflow-hidden relative shadow-inner dark:shadow-none">
                <div 
                  className="absolute inset-0 pointer-events-none opacity-10" 
                  style={{ 
@@ -341,7 +341,7 @@ const ImageResizer: React.FC = () => {
                    <a 
                       href={aiResultUrl} 
                       download="ai-edited-image.png"
-                      className="absolute bottom-8 right-8 bg-white text-[#0F172A] px-6 py-3 rounded-xl font-bold shadow-xl hover:bg-gray-50 flex items-center gap-3 transition-transform hover:scale-105"
+                      className="absolute bottom-8 right-8 bg-white dark:bg-[#059669] text-[#0F172A] dark:text-white px-6 py-3 rounded-xl font-bold shadow-xl hover:bg-gray-50 dark:hover:bg-[#047857] flex items-center gap-3 transition-transform hover:scale-105"
                    >
                      <Download className="w-5 h-5" /> Save AI Result
                    </a>

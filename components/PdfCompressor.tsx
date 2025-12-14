@@ -137,36 +137,36 @@ const PdfCompressor: React.FC = () => {
   // ----------------------------------------------------------------------
   if (!file) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] py-16 px-6 lg:px-12">
+      <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#020202] py-16 px-6 lg:px-12">
         <div className="max-w-5xl mx-auto">
           <div className="mb-10 text-center">
-            <Link to="/" className="inline-flex items-center text-[#475569] hover:text-[#059669] transition-colors mb-4 font-medium">
+            <Link to="/" className="inline-flex items-center text-[#475569] dark:text-gray-400 hover:text-[#059669] transition-colors mb-4 font-medium">
               <ArrowLeft className="w-5 h-5 mr-2" /> Back to Home
             </Link>
-            <h1 className="text-4xl font-bold text-[#0F172A] flex items-center justify-center gap-3">
+            <h1 className="text-4xl font-bold text-[#0F172A] dark:text-white flex items-center justify-center gap-3">
               <Minimize2 className="w-10 h-10 text-[#059669]" />
               PDF Compressor
             </h1>
-            <p className="text-xl text-[#475569] mt-3 max-w-2xl mx-auto">
+            <p className="text-xl text-[#475569] dark:text-gray-400 mt-3 max-w-2xl mx-auto">
               Reduce the file size of your PDFs while maintaining the best possible quality.
             </p>
           </div>
 
           <div 
             className={`
-              bg-white border-2 border-dashed rounded-3xl p-16 md:p-24 text-center cursor-pointer shadow-sm group transition-all
-              ${isDragging ? 'border-[#059669] bg-[#ECFDF5]/50 scale-[1.02]' : 'border-[#CBD5E1] hover:border-[#059669] hover:shadow-md'}
+              bg-white dark:bg-[#0A0A0A] border-2 border-dashed rounded-3xl p-16 md:p-24 text-center cursor-pointer shadow-sm group transition-all
+              ${isDragging ? 'border-[#059669] bg-[#ECFDF5]/50 dark:bg-emerald-900/20 scale-[1.02]' : 'border-[#CBD5E1] dark:border-emerald-900 hover:border-[#059669] dark:hover:border-emerald-500 hover:shadow-md'}
             `}
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
             onClick={() => fileInputRef.current?.click()}
           >
-            <div className="w-24 h-24 bg-[#ECFDF5] rounded-full flex items-center justify-center mx-auto mb-8 group-hover:scale-110 transition-transform duration-300">
-              <Upload className="w-12 h-12 text-[#059669]" />
+            <div className="w-24 h-24 bg-[#ECFDF5] dark:bg-emerald-900/20 rounded-full flex items-center justify-center mx-auto mb-8 group-hover:scale-110 transition-transform duration-300">
+              <Upload className="w-12 h-12 text-[#059669] dark:text-emerald-400" />
             </div>
-            <h3 className="text-3xl font-bold text-[#0F172A] mb-4">Upload PDF File</h3>
-            <p className="text-lg text-[#64748B] mb-8">
+            <h3 className="text-3xl font-bold text-[#0F172A] dark:text-white mb-4">Upload PDF File</h3>
+            <p className="text-lg text-[#64748B] dark:text-gray-400 mb-8">
               Drag & drop your file here, or click to browse
             </p>
             <button className="bg-[#059669] text-white px-10 py-4 rounded-xl font-bold text-lg hover:bg-[#047857] transition-all shadow-lg hover:shadow-xl hover:-translate-y-1">
@@ -183,26 +183,26 @@ const PdfCompressor: React.FC = () => {
 
           {/* Feature List */}
           <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="p-6 bg-white rounded-2xl border border-[#E5E7EB] shadow-sm">
-              <div className="w-10 h-10 bg-emerald-50 rounded-lg flex items-center justify-center mb-4">
+            <div className="p-6 bg-white dark:bg-[#0A0A0A] rounded-2xl border border-[#E5E7EB] dark:border-emerald-900 shadow-sm">
+              <div className="w-10 h-10 bg-emerald-50 dark:bg-emerald-900/20 rounded-lg flex items-center justify-center mb-4">
                 <CheckCircle2 className="w-5 h-5 text-[#059669]" />
               </div>
-              <h3 className="font-bold text-[#0F172A] mb-2">Smart Compression</h3>
-              <p className="text-[#64748B] text-sm leading-relaxed">Automatically balances high quality with minimal file size.</p>
+              <h3 className="font-bold text-[#0F172A] dark:text-white mb-2">Smart Compression</h3>
+              <p className="text-[#64748B] dark:text-gray-400 text-sm leading-relaxed">Automatically balances high quality with minimal file size.</p>
             </div>
-            <div className="p-6 bg-white rounded-2xl border border-[#E5E7EB] shadow-sm">
-              <div className="w-10 h-10 bg-emerald-50 rounded-lg flex items-center justify-center mb-4">
+            <div className="p-6 bg-white dark:bg-[#0A0A0A] rounded-2xl border border-[#E5E7EB] dark:border-emerald-900 shadow-sm">
+              <div className="w-10 h-10 bg-emerald-50 dark:bg-emerald-900/20 rounded-lg flex items-center justify-center mb-4">
                 <Settings className="w-5 h-5 text-[#059669]" />
               </div>
-              <h3 className="font-bold text-[#0F172A] mb-2">Adjustable Quality</h3>
-              <p className="text-[#64748B] text-sm leading-relaxed">Choose between Extreme, Recommended, or High Quality presets.</p>
+              <h3 className="font-bold text-[#0F172A] dark:text-white mb-2">Adjustable Quality</h3>
+              <p className="text-[#64748B] dark:text-gray-400 text-sm leading-relaxed">Choose between Extreme, Recommended, or High Quality presets.</p>
             </div>
-            <div className="p-6 bg-white rounded-2xl border border-[#E5E7EB] shadow-sm">
-              <div className="w-10 h-10 bg-emerald-50 rounded-lg flex items-center justify-center mb-4">
+            <div className="p-6 bg-white dark:bg-[#0A0A0A] rounded-2xl border border-[#E5E7EB] dark:border-emerald-900 shadow-sm">
+              <div className="w-10 h-10 bg-emerald-50 dark:bg-emerald-900/20 rounded-lg flex items-center justify-center mb-4">
                 <CheckCircle2 className="w-5 h-5 text-[#059669]" />
               </div>
-              <h3 className="font-bold text-[#0F172A] mb-2">Secure Processing</h3>
-              <p className="text-[#64748B] text-sm leading-relaxed">Files are processed locally in your browser where possible.</p>
+              <h3 className="font-bold text-[#0F172A] dark:text-white mb-2">Secure Processing</h3>
+              <p className="text-[#64748B] dark:text-gray-400 text-sm leading-relaxed">Files are processed locally in your browser where possible.</p>
             </div>
           </div>
         </div>
@@ -214,18 +214,18 @@ const PdfCompressor: React.FC = () => {
   // VIEW: PROCESSING / RESULT
   // ----------------------------------------------------------------------
   return (
-    <div className="min-h-screen bg-[#F8FAFC] py-16 px-6 lg:px-12">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#020202] py-16 px-6 lg:px-12">
       <div className="max-w-5xl mx-auto">
         <div className="flex justify-between items-center mb-8">
           <div className="flex items-center gap-4">
-            <Link to="/" className="p-2 rounded-xl hover:bg-white hover:shadow-sm transition-all text-[#475569]">
+            <Link to="/" className="p-2 rounded-xl hover:bg-white dark:hover:bg-[#0A0A0A] hover:shadow-sm transition-all text-[#475569] dark:text-gray-400">
               <ArrowLeft className="w-6 h-6" />
             </Link>
-            <h1 className="text-3xl font-bold text-[#0F172A]">Compress PDF</h1>
+            <h1 className="text-3xl font-bold text-[#0F172A] dark:text-white">Compress PDF</h1>
           </div>
           <button 
             onClick={resetTool}
-            className="text-[#475569] hover:text-[#EF4444] font-medium text-base px-4 py-2 rounded-lg hover:bg-red-50 transition-colors flex items-center gap-2"
+            className="text-[#475569] dark:text-gray-400 hover:text-[#EF4444] font-medium text-base px-4 py-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors flex items-center gap-2"
           >
             <Trash2 className="w-4 h-4" /> Cancel
           </button>
@@ -236,22 +236,22 @@ const PdfCompressor: React.FC = () => {
           {/* LEFT COLUMN: Settings & File Info */}
           <div className="lg:col-span-1 space-y-6">
             {/* File Card */}
-            <div className="bg-white p-6 rounded-2xl border border-[#E5E7EB] shadow-sm">
+            <div className="bg-white dark:bg-[#0A0A0A] p-6 rounded-2xl border border-[#E5E7EB] dark:border-emerald-900 shadow-sm">
               <div className="flex items-start gap-4">
-                <div className="p-3 bg-red-50 rounded-xl">
+                <div className="p-3 bg-red-50 dark:bg-red-900/20 rounded-xl">
                   <FileText className="w-8 h-8 text-red-500" />
                 </div>
                 <div className="overflow-hidden">
-                  <h3 className="font-bold text-[#0F172A] truncate" title={file.name}>{file.name}</h3>
-                  <p className="text-sm text-[#64748B] mt-1">{formatFileSize(file.size)}</p>
+                  <h3 className="font-bold text-[#0F172A] dark:text-white truncate" title={file.name}>{file.name}</h3>
+                  <p className="text-sm text-[#64748B] dark:text-gray-400 mt-1">{formatFileSize(file.size)}</p>
                 </div>
               </div>
             </div>
 
             {/* Compression Settings */}
             {!result && !isCompressing && (
-              <div className="bg-white p-6 rounded-2xl border border-[#E5E7EB] shadow-sm">
-                <h3 className="font-bold text-[#0F172A] mb-4 flex items-center gap-2">
+              <div className="bg-white dark:bg-[#0A0A0A] p-6 rounded-2xl border border-[#E5E7EB] dark:border-emerald-900 shadow-sm">
+                <h3 className="font-bold text-[#0F172A] dark:text-white mb-4 flex items-center gap-2">
                   <Settings className="w-5 h-5 text-[#059669]" /> Compression Level
                 </h3>
                 
@@ -260,45 +260,45 @@ const PdfCompressor: React.FC = () => {
                     onClick={() => setCompressionLevel('high')}
                     className={`p-4 rounded-xl border cursor-pointer transition-all ${
                       compressionLevel === 'high' 
-                        ? 'border-[#059669] bg-[#ECFDF5] ring-1 ring-[#059669]' 
-                        : 'border-[#E2E8F0] hover:border-[#059669] hover:bg-gray-50'
+                        ? 'border-[#059669] bg-[#ECFDF5] dark:bg-emerald-900/30 ring-1 ring-[#059669]' 
+                        : 'border-[#E2E8F0] dark:border-emerald-900 hover:border-[#059669] hover:bg-gray-50 dark:hover:bg-[#111]'
                     }`}
                   >
                     <div className="flex justify-between items-center mb-1">
-                      <span className="font-bold text-[#0F172A]">Extreme Compression</span>
+                      <span className="font-bold text-[#0F172A] dark:text-white">Extreme Compression</span>
                       {compressionLevel === 'high' && <CheckCircle2 className="w-5 h-5 text-[#059669]" />}
                     </div>
-                    <p className="text-xs text-[#64748B]">Lowest quality, smallest file size.</p>
+                    <p className="text-xs text-[#64748B] dark:text-gray-400">Lowest quality, smallest file size.</p>
                   </div>
 
                   <div 
                     onClick={() => setCompressionLevel('medium')}
                     className={`p-4 rounded-xl border cursor-pointer transition-all ${
                       compressionLevel === 'medium' 
-                        ? 'border-[#059669] bg-[#ECFDF5] ring-1 ring-[#059669]' 
-                        : 'border-[#E2E8F0] hover:border-[#059669] hover:bg-gray-50'
+                        ? 'border-[#059669] bg-[#ECFDF5] dark:bg-emerald-900/30 ring-1 ring-[#059669]' 
+                        : 'border-[#E2E8F0] dark:border-emerald-900 hover:border-[#059669] hover:bg-gray-50 dark:hover:bg-[#111]'
                     }`}
                   >
                     <div className="flex justify-between items-center mb-1">
-                      <span className="font-bold text-[#0F172A]">Recommended</span>
+                      <span className="font-bold text-[#0F172A] dark:text-white">Recommended</span>
                       {compressionLevel === 'medium' && <CheckCircle2 className="w-5 h-5 text-[#059669]" />}
                     </div>
-                    <p className="text-xs text-[#64748B]">Good quality, good compression.</p>
+                    <p className="text-xs text-[#64748B] dark:text-gray-400">Good quality, good compression.</p>
                   </div>
 
                   <div 
                     onClick={() => setCompressionLevel('low')}
                     className={`p-4 rounded-xl border cursor-pointer transition-all ${
                       compressionLevel === 'low' 
-                        ? 'border-[#059669] bg-[#ECFDF5] ring-1 ring-[#059669]' 
-                        : 'border-[#E2E8F0] hover:border-[#059669] hover:bg-gray-50'
+                        ? 'border-[#059669] bg-[#ECFDF5] dark:bg-emerald-900/30 ring-1 ring-[#059669]' 
+                        : 'border-[#E2E8F0] dark:border-emerald-900 hover:border-[#059669] hover:bg-gray-50 dark:hover:bg-[#111]'
                     }`}
                   >
                     <div className="flex justify-between items-center mb-1">
-                      <span className="font-bold text-[#0F172A]">Less Compression</span>
+                      <span className="font-bold text-[#0F172A] dark:text-white">Less Compression</span>
                       {compressionLevel === 'low' && <CheckCircle2 className="w-5 h-5 text-[#059669]" />}
                     </div>
-                    <p className="text-xs text-[#64748B]">High quality, less reduction.</p>
+                    <p className="text-xs text-[#64748B] dark:text-gray-400">High quality, less reduction.</p>
                   </div>
                 </div>
 
@@ -317,9 +317,9 @@ const PdfCompressor: React.FC = () => {
             
             {/* 1. Loading State */}
             {isCompressing && (
-              <div className="bg-white rounded-3xl border border-[#E5E7EB] shadow-lg p-10 flex flex-col items-center justify-center h-full min-h-[400px]">
+              <div className="bg-white dark:bg-[#0A0A0A] rounded-3xl border border-[#E5E7EB] dark:border-emerald-900 shadow-lg p-10 flex flex-col items-center justify-center h-full min-h-[400px]">
                 <div className="relative w-24 h-24 mb-8">
-                  <div className="absolute inset-0 border-4 border-[#ECFDF5] rounded-full"></div>
+                  <div className="absolute inset-0 border-4 border-[#ECFDF5] dark:border-emerald-900/30 rounded-full"></div>
                   <div 
                     className="absolute inset-0 border-4 border-[#059669] rounded-full border-t-transparent animate-spin"
                   ></div>
@@ -327,14 +327,14 @@ const PdfCompressor: React.FC = () => {
                     {progress}%
                   </div>
                 </div>
-                <h3 className="text-2xl font-bold text-[#0F172A] mb-2">Compressing your PDF...</h3>
-                <p className="text-[#64748B]">We are optimizing images and fonts.</p>
+                <h3 className="text-2xl font-bold text-[#0F172A] dark:text-white mb-2">Compressing your PDF...</h3>
+                <p className="text-[#64748B] dark:text-gray-400">We are optimizing images and fonts.</p>
               </div>
             )}
 
             {/* 2. Success Result State */}
             {result && !isCompressing && (
-              <div className="bg-white rounded-3xl border border-[#E5E7EB] shadow-xl overflow-hidden animate-fade-in-up">
+              <div className="bg-white dark:bg-[#0A0A0A] rounded-3xl border border-[#E5E7EB] dark:border-emerald-900 shadow-xl overflow-hidden animate-fade-in-up">
                 <div className="bg-[#059669] p-8 text-center text-white">
                   <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 backdrop-blur-sm">
                     <CheckCircle2 className="w-8 h-8 text-white" />
@@ -347,13 +347,13 @@ const PdfCompressor: React.FC = () => {
                   <div className="flex flex-col md:flex-row items-center justify-center gap-8 mb-12">
                      {/* Before */}
                      <div className="text-center">
-                        <div className="text-sm font-semibold text-[#64748B] uppercase tracking-wider mb-2">Original Size</div>
-                        <div className="text-2xl font-bold text-[#0F172A]">{formatFileSize(result.originalSize)}</div>
+                        <div className="text-sm font-semibold text-[#64748B] dark:text-gray-400 uppercase tracking-wider mb-2">Original Size</div>
+                        <div className="text-2xl font-bold text-[#0F172A] dark:text-white">{formatFileSize(result.originalSize)}</div>
                      </div>
 
                      <div className="flex flex-col items-center">
                         <ArrowLeft className="w-6 h-6 text-[#94A3B8] rotate-180 hidden md:block" />
-                        <div className="mt-2 bg-[#DCFCE7] text-[#166534] px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">
+                        <div className="mt-2 bg-[#DCFCE7] dark:bg-emerald-900/50 text-[#166534] dark:text-emerald-400 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">
                           -{result.savedPercentage}%
                         </div>
                      </div>
@@ -372,11 +372,11 @@ const PdfCompressor: React.FC = () => {
                     <Download className="w-6 h-6" /> Download Compressed PDF
                   </button>
 
-                  <div className="mt-8 p-4 bg-blue-50 rounded-xl border border-blue-100 flex items-start gap-3">
-                    <Zap className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                    <p className="text-sm text-blue-800">
+                  <div className="mt-8 p-4 bg-blue-50 dark:bg-blue-900/10 rounded-xl border border-blue-100 dark:border-blue-900/30 flex items-start gap-3">
+                    <Zap className="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5" />
+                    <p className="text-sm text-blue-800 dark:text-blue-300">
                       <strong>Pro Tip:</strong> Need to ask questions about this PDF? Try our 
-                      <a href="#/pdf-chat" className="font-bold underline ml-1 hover:text-blue-900">AI Chat with PDF</a> tool next!
+                      <a href="#/pdf-chat" className="font-bold underline ml-1 hover:text-blue-900 dark:hover:text-blue-200">AI Chat with PDF</a> tool next!
                     </p>
                   </div>
                   
@@ -391,7 +391,7 @@ const PdfCompressor: React.FC = () => {
 
             {/* 3. Placeholder for initial state in right column if needed */}
             {!isCompressing && !result && (
-               <div className="hidden lg:flex h-full items-center justify-center bg-gray-50 rounded-3xl border-2 border-dashed border-gray-200 text-gray-400 p-12 text-center">
+               <div className="hidden lg:flex h-full items-center justify-center bg-gray-50 dark:bg-[#111] rounded-3xl border-2 border-dashed border-gray-200 dark:border-emerald-900 text-gray-400 p-12 text-center">
                  <div>
                    <Minimize2 className="w-16 h-16 mx-auto mb-4 opacity-20" />
                    <p className="text-lg">Select a file and settings to see the magic happen.</p>

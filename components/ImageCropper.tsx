@@ -475,29 +475,29 @@ const ImageCropper: React.FC = () => {
   // ----------------------------------------------------------------------
   if (!file) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] py-16 px-6 lg:px-12">
+      <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#020202] py-16 px-6 lg:px-12">
         <div className="max-w-5xl mx-auto">
           <div className="mb-10 text-center md:text-left">
-            <Link to="/" className="inline-flex items-center text-[#475569] hover:text-[#059669] transition-colors mb-4 font-medium">
+            <Link to="/" className="inline-flex items-center text-[#475569] dark:text-gray-400 hover:text-[#059669] transition-colors mb-4 font-medium">
               <ArrowLeft className="w-5 h-5 mr-2" /> Back to Home
             </Link>
-            <h1 className="text-4xl font-bold text-[#0F172A] flex items-center gap-3">
+            <h1 className="text-4xl font-bold text-[#0F172A] dark:text-white flex items-center gap-3">
               <Crop className="w-10 h-10 text-[#059669]" />
               Image Cropper & Scanner
             </h1>
-            <p className="text-xl text-[#475569] mt-3 max-w-2xl">
+            <p className="text-xl text-[#475569] dark:text-gray-400 mt-3 max-w-2xl">
               Crop images or use Magic Scan to fix perspective distortion instantly.
             </p>
           </div>
           <div 
-            className="bg-white border-2 border-dashed border-[#CBD5E1] rounded-3xl p-16 md:p-24 text-center hover:border-[#059669] transition-colors cursor-pointer shadow-sm hover:shadow-md group"
+            className="bg-white dark:bg-[#0A0A0A] border-2 border-dashed border-[#CBD5E1] dark:border-emerald-900 rounded-3xl p-16 md:p-24 text-center hover:border-[#059669] dark:hover:border-emerald-500 transition-colors cursor-pointer shadow-sm hover:shadow-md group"
             onClick={() => fileInputRef.current?.click()}
           >
-            <div className="w-20 h-20 bg-[#ECFDF5] rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
-              <Upload className="w-10 h-10 text-[#059669]" />
+            <div className="w-20 h-20 bg-[#ECFDF5] dark:bg-emerald-900/20 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+              <Upload className="w-10 h-10 text-[#059669] dark:text-emerald-400" />
             </div>
-            <h3 className="text-2xl font-bold text-[#0F172A] mb-3">Upload Image</h3>
-            <p className="text-lg text-[#64748B] mb-8">Drag and drop or click to browse files</p>
+            <h3 className="text-2xl font-bold text-[#0F172A] dark:text-white mb-3">Upload Image</h3>
+            <p className="text-lg text-[#64748B] dark:text-gray-400 mb-8">Drag and drop or click to browse files</p>
             <button className="bg-[#059669] text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-[#047857] transition-colors shadow-lg">
               Select Image
             </button>
@@ -518,19 +518,19 @@ const ImageCropper: React.FC = () => {
   // VIEW: EDITOR
   // ----------------------------------------------------------------------
   return (
-    <div className="min-h-screen bg-[#F8FAFC] py-8 px-4 lg:px-8">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#020202] py-8 px-4 lg:px-8">
       <div className="max-w-[1440px] mx-auto">
         <div className="flex justify-between items-center mb-6">
           <div className="flex items-center gap-4">
-            <Link to="/" className="p-2 rounded-xl hover:bg-white hover:shadow-sm transition-all text-[#475569]">
+            <Link to="/" className="p-2 rounded-xl hover:bg-white dark:hover:bg-[#0A0A0A] hover:shadow-sm transition-all text-[#475569] dark:text-gray-400">
               <ArrowLeft className="w-6 h-6" />
             </Link>
-            <h1 className="text-2xl font-bold text-[#0F172A]">Edit Image</h1>
+            <h1 className="text-2xl font-bold text-[#0F172A] dark:text-white">Edit Image</h1>
           </div>
           <div className="flex gap-3">
              <button 
                 onClick={() => setFile(null)}
-                className="text-[#475569] hover:text-[#EF4444] font-medium text-sm px-4 py-2 rounded-lg hover:bg-red-50 transition-colors"
+                className="text-[#475569] dark:text-gray-400 hover:text-[#EF4444] font-medium text-sm px-4 py-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
              >
                 Reset
              </button>
@@ -547,7 +547,7 @@ const ImageCropper: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-[calc(100vh-140px)] min-h-[600px]">
           
           {/* EDITOR CANVAS (Main Area) */}
-          <div className="lg:col-span-8 bg-[#1E293B] rounded-3xl p-6 relative shadow-inner overflow-hidden flex flex-col">
+          <div className="lg:col-span-8 bg-[#1E293B] dark:bg-[#0A0A0A] rounded-3xl p-6 relative shadow-inner dark:shadow-none overflow-hidden flex flex-col border dark:border-emerald-900">
              
              {/* Mode Tabs */}
              <div className="absolute top-6 left-1/2 -translate-x-1/2 bg-black/40 backdrop-blur-md p-1 rounded-full flex z-30 border border-white/10">
@@ -716,8 +716,8 @@ const ImageCropper: React.FC = () => {
              
              {/* Presets Grid */}
              {activeMode === 'standard' ? (
-                <div className="bg-white p-5 rounded-2xl shadow-sm border border-[#E5E7EB]">
-                    <h3 className="font-bold text-[#0F172A] mb-4 text-sm uppercase tracking-wide">Crop Presets</h3>
+                <div className="bg-white dark:bg-[#0A0A0A] p-5 rounded-2xl shadow-sm border border-[#E5E7EB] dark:border-emerald-900">
+                    <h3 className="font-bold text-[#0F172A] dark:text-white mb-4 text-sm uppercase tracking-wide">Crop Presets</h3>
                     <div className="grid grid-cols-2 gap-3">
                         {ASPECT_RATIOS.map((ratio) => (
                             <button 
@@ -729,11 +729,11 @@ const ImageCropper: React.FC = () => {
                                 }} 
                                 className={`p-3 rounded-xl border flex items-center gap-3 transition-all text-left group ${
                                     activeRatioId === ratio.id 
-                                    ? 'border-[#059669] bg-[#ECFDF5] text-[#059669] ring-1 ring-[#059669]' 
-                                    : 'border-gray-100 text-gray-600 hover:border-[#059669] hover:bg-gray-50'
+                                    ? 'border-[#059669] bg-[#ECFDF5] dark:bg-emerald-900/30 text-[#059669] ring-1 ring-[#059669]' 
+                                    : 'border-gray-100 dark:border-emerald-900 text-gray-600 dark:text-gray-400 hover:border-[#059669] hover:bg-gray-50 dark:hover:bg-emerald-900/20'
                                 }`}
                             >
-                                <div className={`p-2 rounded-lg ${activeRatioId === ratio.id ? 'bg-[#059669]/10' : 'bg-gray-100 group-hover:bg-white'}`}>
+                                <div className={`p-2 rounded-lg ${activeRatioId === ratio.id ? 'bg-[#059669]/10' : 'bg-gray-100 dark:bg-[#111] group-hover:bg-white dark:group-hover:bg-[#222]'}`}>
                                     <ratio.icon className="w-5 h-5" />
                                 </div>
                                 <span className="text-sm font-semibold">{ratio.label}</span>
@@ -742,34 +742,34 @@ const ImageCropper: React.FC = () => {
                     </div>
                 </div>
              ) : (
-                <div className="bg-white p-6 rounded-2xl shadow-sm border border-[#E5E7EB]">
+                <div className="bg-white dark:bg-[#0A0A0A] p-6 rounded-2xl shadow-sm border border-[#E5E7EB] dark:border-emerald-900">
                     <div className="flex justify-between items-start mb-4">
-                        <h3 className="font-bold text-[#0F172A] flex items-center gap-2">
+                        <h3 className="font-bold text-[#0F172A] dark:text-white flex items-center gap-2">
                             <ScanLine className="w-5 h-5 text-[#059669]" /> Magic Scan Mode
                         </h3>
                     </div>
                     
                     {magicStep === 'edit' ? (
                         <>
-                            <p className="text-sm text-[#64748B] leading-relaxed mb-6">
+                            <p className="text-sm text-[#64748B] dark:text-gray-400 leading-relaxed mb-6">
                                 Drag the 4 corner points on the image to define the document boundaries. We will automatically correct the perspective and flatten the image.
                             </p>
                             <button 
                                 onClick={handleMagicPreview}
-                                className="w-full bg-[#0F172A] text-white py-3 rounded-xl font-bold text-sm hover:bg-black transition-all flex items-center justify-center gap-2 shadow-md"
+                                className="w-full bg-[#0F172A] dark:bg-white text-white dark:text-[#0F172A] py-3 rounded-xl font-bold text-sm hover:bg-black dark:hover:bg-gray-200 transition-all flex items-center justify-center gap-2 shadow-md"
                             >
                                 <Eye className="w-4 h-4" /> Preview Flatten
                             </button>
                         </>
                     ) : (
                         <>
-                            <p className="text-sm text-[#64748B] leading-relaxed mb-6">
+                            <p className="text-sm text-[#64748B] dark:text-gray-400 leading-relaxed mb-6">
                                 Here is the flattened result. You can download it or go back to adjust the corner points.
                             </p>
                             <div className="grid grid-cols-2 gap-3">
                                 <button 
                                     onClick={() => setMagicStep('edit')}
-                                    className="w-full bg-white border border-[#E5E7EB] text-[#0F172A] py-3 rounded-xl font-bold text-sm hover:bg-gray-50 transition-all flex items-center justify-center gap-2"
+                                    className="w-full bg-white dark:bg-[#111] border border-[#E5E7EB] dark:border-emerald-900 text-[#0F172A] dark:text-white py-3 rounded-xl font-bold text-sm hover:bg-gray-50 dark:hover:bg-[#222] transition-all flex items-center justify-center gap-2"
                                 >
                                     <CornerUpLeft className="w-4 h-4" /> Back to Edit
                                 </button>
@@ -786,21 +786,21 @@ const ImageCropper: React.FC = () => {
              )}
 
              {/* Export Settings */}
-             <div className="bg-white p-5 rounded-2xl shadow-sm border border-[#E5E7EB]">
-                <h3 className="font-bold text-[#0F172A] mb-4 text-sm uppercase tracking-wide flex items-center gap-2">
+             <div className="bg-white dark:bg-[#0A0A0A] p-5 rounded-2xl shadow-sm border border-[#E5E7EB] dark:border-emerald-900">
+                <h3 className="font-bold text-[#0F172A] dark:text-white mb-4 text-sm uppercase tracking-wide flex items-center gap-2">
                     <Settings2 className="w-4 h-4" /> Export Settings
                 </h3>
                 
                 {/* Format Selector */}
                 <div className="mb-5">
-                    <label className="text-xs font-semibold text-[#64748B] mb-2 block">File Format</label>
-                    <div className="flex bg-gray-100 p-1 rounded-xl">
+                    <label className="text-xs font-semibold text-[#64748B] dark:text-gray-400 mb-2 block">File Format</label>
+                    <div className="flex bg-gray-100 dark:bg-[#111] p-1 rounded-xl">
                         {['image/jpeg', 'image/png', 'image/webp'].map((fmt) => (
                             <button
                                 key={fmt}
                                 onClick={() => setExportFormat(fmt as any)}
                                 className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all capitalize ${
-                                    exportFormat === fmt ? 'bg-white text-[#0F172A] shadow-sm' : 'text-gray-500 hover:text-gray-900'
+                                    exportFormat === fmt ? 'bg-white dark:bg-[#222] text-[#0F172A] dark:text-white shadow-sm' : 'text-gray-500 dark:text-gray-400 hover:text-gray-900'
                                 }`}
                             >
                                 {fmt.split('/')[1]}
@@ -812,26 +812,26 @@ const ImageCropper: React.FC = () => {
                 {/* Quality Slider */}
                 <div className="mb-5">
                     <div className="flex justify-between items-center mb-2">
-                        <label className="text-xs font-semibold text-[#64748B]">Quality</label>
+                        <label className="text-xs font-semibold text-[#64748B] dark:text-gray-400">Quality</label>
                         <span className="text-xs font-bold text-[#059669]">{exportQuality}%</span>
                     </div>
                     <input 
                         type="range" min="10" max="100" 
                         value={exportQuality} onChange={(e) => setExportQuality(parseInt(e.target.value))}
-                        className="w-full h-1.5 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#059669]"
+                        className="w-full h-1.5 bg-gray-200 dark:bg-gray-800 rounded-lg appearance-none cursor-pointer accent-[#059669]"
                     />
                 </div>
 
                 {/* Resolution Mode */}
                 <div>
-                    <label className="text-xs font-semibold text-[#64748B] mb-2 block">Resolution Mode</label>
+                    <label className="text-xs font-semibold text-[#64748B] dark:text-gray-400 mb-2 block">Resolution Mode</label>
                     <div className="grid grid-cols-2 gap-2">
                        <button
                          onClick={() => setQualityMode('original')}
                          className={`p-3 rounded-xl border text-left transition-all ${
                            qualityMode === 'original' 
-                             ? 'border-[#059669] bg-[#ECFDF5] text-[#059669]' 
-                             : 'border-gray-200 text-gray-500 hover:border-[#059669]'
+                             ? 'border-[#059669] bg-[#ECFDF5] dark:bg-emerald-900/30 text-[#059669]' 
+                             : 'border-gray-200 dark:border-emerald-900 text-gray-500 dark:text-gray-400 hover:border-[#059669]'
                          }`}
                        >
                          <div className="font-bold text-xs mb-0.5">Max Quality</div>
@@ -841,8 +841,8 @@ const ImageCropper: React.FC = () => {
                          onClick={() => setQualityMode('web')}
                          className={`p-3 rounded-xl border text-left transition-all ${
                            qualityMode === 'web' 
-                             ? 'border-[#059669] bg-[#ECFDF5] text-[#059669]' 
-                             : 'border-gray-200 text-gray-500 hover:border-[#059669]'
+                             ? 'border-[#059669] bg-[#ECFDF5] dark:bg-emerald-900/30 text-[#059669]' 
+                             : 'border-gray-200 dark:border-emerald-900 text-gray-500 dark:text-gray-400 hover:border-[#059669]'
                          }`}
                        >
                          <div className="font-bold text-xs mb-0.5">Web Optimized</div>
@@ -852,9 +852,9 @@ const ImageCropper: React.FC = () => {
                 </div>
              </div>
 
-             <div className="bg-blue-50 p-4 rounded-xl border border-blue-100 flex items-start gap-3">
-                <ImageIcon className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                <p className="text-xs text-blue-800 leading-relaxed">
+             <div className="bg-blue-50 dark:bg-blue-900/10 p-4 rounded-xl border border-blue-100 dark:border-blue-900/30 flex items-start gap-3">
+                <ImageIcon className="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5" />
+                <p className="text-xs text-blue-800 dark:text-blue-300 leading-relaxed">
                     <strong>Tip:</strong> Double click on the crop box in Standard mode to re-center the image.
                 </p>
              </div>

@@ -4,17 +4,64 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>WebToolHive - All Online Tools, One Smart Platform</title>
-    <!-- Favicon / Web App Icon -->
-    <link rel="icon" href="/assets/logo-CzOKPfbR.png" sizes="any" />
-    <link rel="icon" type="image/png" href="/assets/logo-CzOKPfbR.png" sizes="32x32" />
-    <link rel="apple-touch-icon" href="/assets/logo-CzOKPfbR.png" />
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              neutral: {
+                850: '#1f1f1f',
+                900: '#171717',
+                950: '#0a0a0a',
+              }
+            },
+            animation: {
+              scroll: 'scroll 30s linear infinite',
+              'scroll-y': 'scrollY 50s linear infinite',
+              'scroll-y-reverse': 'scrollYReverse 50s linear infinite',
+            },
+            keyframes: {
+              scroll: {
+                '0%': { transform: 'translateX(0)' },
+                '100%': { transform: 'translateX(-50%)' },
+              },
+              scrollY: {
+                '0%': { transform: 'translateY(0)' },
+                '100%': { transform: 'translateY(-50%)' },
+              },
+              scrollYReverse: {
+                '0%': { transform: 'translateY(-50%)' },
+                '100%': { transform: 'translateY(0)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
       body {
         font-family: 'Inter', sans-serif;
         background-color: #F8FAFC;
         -webkit-font-smoothing: antialiased;
+      }
+      .dark body {
+        background-color: #020202; /* Deepest black */
+        color: #e5e5e5;
+      }
+      /* Hide scrollbar for Chrome, Safari and Opera */
+      .no-scrollbar::-webkit-scrollbar {
+          display: none;
+      }
+      /* Hide scrollbar for IE, Edge and Firefox */
+      .no-scrollbar {
+          -ms-overflow-style: none;  /* IE and Edge */
+          scrollbar-width: none;  /* Firefox */
       }
     </style>
 
@@ -34,7 +81,7 @@
   }
 }
 </script>
-  <script type="module" crossorigin src="/assets/index-BQTYSpnJ.js"></script>
+  <script type="module" crossorigin src="/assets/index-CyySEZBW.js"></script>
 </head>
   <body>
     <div id="root"></div>

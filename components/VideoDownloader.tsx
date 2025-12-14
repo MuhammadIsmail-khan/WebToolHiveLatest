@@ -245,25 +245,25 @@ const VideoDownloader: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] py-16 px-6 lg:px-12">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#020202] py-16 px-6 lg:px-12">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="mb-10 text-center">
-          <Link to="/" className="inline-flex items-center text-[#475569] hover:text-[#059669] transition-colors mb-6 font-medium">
+          <Link to="/" className="inline-flex items-center text-[#475569] dark:text-gray-400 hover:text-[#059669] transition-colors mb-6 font-medium">
             <ArrowLeft className="w-4 h-4 mr-2" /> Back to Home
           </Link>
-          <h1 className="text-4xl md:text-5xl font-bold text-[#0F172A] flex items-center justify-center gap-4 mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-[#0F172A] dark:text-white flex items-center justify-center gap-4 mb-4">
             <Video className="w-10 h-10 md:w-12 md:h-12 text-[#E11D48]" />
             Video Downloader
           </h1>
-          <p className="text-xl text-[#475569] max-w-2xl mx-auto">
+          <p className="text-xl text-[#475569] dark:text-gray-400 max-w-2xl mx-auto">
             Download videos from YouTube, Vimeo, Facebook, and more in HD quality directly to your device.
           </p>
         </div>
 
         {/* Input Card */}
-        <div className="bg-white rounded-3xl shadow-sm border border-[#E5E7EB] p-8 md:p-12 mb-12 max-w-4xl mx-auto">
-          <label className="block text-base font-semibold text-[#0F172A] mb-4">Paste Video URL</label>
+        <div className="bg-white dark:bg-[#0A0A0A] rounded-3xl shadow-sm border border-[#E5E7EB] dark:border-emerald-900 p-8 md:p-12 mb-12 max-w-4xl mx-auto">
+          <label className="block text-base font-semibold text-[#0F172A] dark:text-white mb-4">Paste Video URL</label>
           <div className="flex flex-col md:flex-row gap-4">
             <div className="relative flex-grow">
               <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -275,7 +275,7 @@ const VideoDownloader: React.FC = () => {
                 onChange={(e) => setUrl(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleAnalyze()}
                 placeholder="https://youtube.com/watch?v=..."
-                className="block w-full pl-12 pr-4 py-5 text-lg border border-[#E2E8F0] rounded-2xl bg-[#F8FAFC] placeholder-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#059669] focus:border-transparent text-[#0F172A] transition-all"
+                className="block w-full pl-12 pr-4 py-5 text-lg border border-[#E2E8F0] dark:border-emerald-900 rounded-2xl bg-[#F8FAFC] dark:bg-[#111] placeholder-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#059669] focus:border-transparent text-[#0F172A] dark:text-white transition-all"
               />
             </div>
             <button
@@ -287,7 +287,7 @@ const VideoDownloader: React.FC = () => {
             </button>
           </div>
           {error && (
-            <div className="mt-6 flex items-center text-[#EF4444] bg-red-50 p-4 rounded-xl border border-red-100 animate-fade-in">
+            <div className="mt-6 flex items-center text-[#EF4444] bg-red-50 dark:bg-red-900/10 p-4 rounded-xl border border-red-100 dark:border-red-900/30 animate-fade-in">
               <AlertCircle className="w-5 h-5 mr-3 flex-shrink-0" />
               {error}
             </div>
@@ -296,7 +296,7 @@ const VideoDownloader: React.FC = () => {
 
         {/* Result Section */}
         {result && (
-          <div className="bg-white rounded-3xl shadow-xl border border-[#E5E7EB] overflow-hidden animate-fade-in-up max-w-5xl mx-auto">
+          <div className="bg-white dark:bg-[#0A0A0A] rounded-3xl shadow-xl border border-[#E5E7EB] dark:border-emerald-900 overflow-hidden animate-fade-in-up max-w-5xl mx-auto">
             <div className="p-8 md:p-10 grid grid-cols-1 md:grid-cols-3 gap-10">
               {/* Thumbnail */}
               <div className="md:col-span-1">
@@ -307,17 +307,17 @@ const VideoDownloader: React.FC = () => {
                   </div>
                 </div>
                 <div className="mt-5">
-                  <h3 className="font-bold text-xl text-[#0F172A] leading-tight line-clamp-2">{result.title}</h3>
-                  <div className="flex flex-wrap items-center gap-3 mt-3 text-sm text-[#64748B]">
+                  <h3 className="font-bold text-xl text-[#0F172A] dark:text-white leading-tight line-clamp-2">{result.title}</h3>
+                  <div className="flex flex-wrap items-center gap-3 mt-3 text-sm text-[#64748B] dark:text-gray-400">
                     <span className="font-medium">{result.source || 'Video'}</span>
                     <span>•</span>
                     <span>{result.author}</span>
                     {useRealBackend ? (
-                      <span className="flex items-center gap-1 text-[#059669] bg-emerald-50 px-2 py-0.5 rounded text-xs font-bold border border-emerald-100 ml-auto">
+                      <span className="flex items-center gap-1 text-[#059669] bg-emerald-50 dark:bg-emerald-900/30 px-2 py-0.5 rounded text-xs font-bold border border-emerald-100 dark:border-emerald-900/50 ml-auto">
                         <Server className="w-3 h-3" /> Server Active
                       </span>
                     ) : (
-                      <span className="flex items-center gap-1 text-amber-600 bg-amber-50 px-2 py-0.5 rounded text-xs font-bold border border-amber-100 ml-auto">
+                      <span className="flex items-center gap-1 text-amber-600 bg-amber-50 dark:bg-amber-900/30 px-2 py-0.5 rounded text-xs font-bold border border-amber-100 dark:border-amber-900/50 ml-auto">
                         <ServerOff className="w-3 h-3" /> Demo Mode
                       </span>
                     )}
@@ -328,12 +328,12 @@ const VideoDownloader: React.FC = () => {
               {/* Download Options */}
               <div className="md:col-span-2">
                 <div className="flex items-center justify-between mb-6">
-                  <h4 className="font-bold text-xl text-[#0F172A] flex items-center gap-3">
+                  <h4 className="font-bold text-xl text-[#0F172A] dark:text-white flex items-center gap-3">
                     <CheckCircle2 className="w-6 h-6 text-[#059669]" />
                     Available Formats
                   </h4>
                   {isDownloading && (
-                    <span className="text-sm font-bold text-[#059669] bg-[#ECFDF5] px-3 py-1.5 rounded-full animate-pulse border border-[#D1FAE5]">
+                    <span className="text-sm font-bold text-[#059669] bg-[#ECFDF5] dark:bg-emerald-900/20 px-3 py-1.5 rounded-full animate-pulse border border-[#D1FAE5] dark:border-emerald-900">
                       Processing... {downloadProgress}%
                     </span>
                   )}
@@ -344,16 +344,16 @@ const VideoDownloader: React.FC = () => {
                      const isThisActive = activeDownloadFormat === fmt.quality;
                      
                      return (
-                    <div key={idx} className={`flex items-center justify-between p-5 rounded-2xl border transition-all bg-white group ${
-                      isThisActive ? 'border-[#059669] bg-[#ECFDF5]/20 ring-1 ring-[#059669]/20' : 'border-[#E2E8F0] hover:border-[#059669] hover:bg-[#ECFDF5]/30'
+                    <div key={idx} className={`flex items-center justify-between p-5 rounded-2xl border transition-all bg-white dark:bg-[#111] group ${
+                      isThisActive ? 'border-[#059669] bg-[#ECFDF5]/20 ring-1 ring-[#059669]/20' : 'border-[#E2E8F0] dark:border-emerald-900/50 hover:border-[#059669] dark:hover:border-emerald-500 hover:bg-[#ECFDF5]/30'
                     }`}>
                       <div className="flex items-center gap-4">
-                        <div className={`p-3 rounded-xl ${fmt.type.includes('video') ? 'bg-blue-50 text-blue-600' : 'bg-purple-50 text-purple-600'}`}>
+                        <div className={`p-3 rounded-xl ${fmt.type.includes('video') ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400' : 'bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400'}`}>
                           {fmt.type.includes('video') ? <Video className="w-6 h-6" /> : <LinkIcon className="w-6 h-6" />}
                         </div>
                         <div>
-                          <div className="font-bold text-lg text-[#0F172A]">{fmt.quality}</div>
-                          <div className="text-sm text-[#64748B]">{fmt.size}</div>
+                          <div className="font-bold text-lg text-[#0F172A] dark:text-white">{fmt.quality}</div>
+                          <div className="text-sm text-[#64748B] dark:text-gray-400">{fmt.size}</div>
                         </div>
                       </div>
                       
@@ -363,7 +363,7 @@ const VideoDownloader: React.FC = () => {
                         className={`px-6 py-3 rounded-xl text-base font-semibold transition-all flex items-center gap-2 min-w-[140px] justify-center ${
                           isThisActive 
                             ? 'bg-[#059669] text-white shadow-md' 
-                            : 'bg-[#F1F5F9] text-[#0F172A] hover:bg-[#059669] hover:text-white hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed'
+                            : 'bg-[#F1F5F9] dark:bg-gray-800 text-[#0F172A] dark:text-white hover:bg-[#059669] hover:text-white hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed'
                         }`}
                       >
                         {isThisActive ? (
@@ -389,7 +389,7 @@ const VideoDownloader: React.FC = () => {
                 
                 {/* Demo Disclaimer */}
                 {!useRealBackend && (
-                  <div className="mt-8 p-4 bg-blue-50 rounded-xl text-sm text-blue-800 flex items-start gap-3 border border-blue-100">
+                  <div className="mt-8 p-4 bg-blue-50 dark:bg-blue-900/10 rounded-xl text-sm text-blue-800 dark:text-blue-300 flex items-start gap-3 border border-blue-100 dark:border-blue-900/30">
                     <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
                     <p className="leading-relaxed">
                       <strong>Demo Mode:</strong> The app is currently running in client-only mode so video downloads are simulated. To enable real downloads, deploy the backend server code provided and update the configuration.
@@ -404,26 +404,26 @@ const VideoDownloader: React.FC = () => {
         {/* Features / SEO Text */}
         {!result && (
           <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="p-8 bg-white rounded-2xl border border-[#E5E7EB] shadow-sm hover:shadow-md transition-shadow">
-              <div className="w-12 h-12 bg-[#ECFDF5] rounded-xl flex items-center justify-center mb-6">
+            <div className="p-8 bg-white dark:bg-[#0A0A0A] rounded-2xl border border-[#E5E7EB] dark:border-emerald-900 shadow-sm hover:shadow-md transition-shadow">
+              <div className="w-12 h-12 bg-[#ECFDF5] dark:bg-emerald-900/20 rounded-xl flex items-center justify-center mb-6">
                 <Video className="w-6 h-6 text-[#059669]" />
               </div>
-              <h3 className="font-bold text-xl text-[#0F172A] mb-3">High Quality</h3>
-              <p className="text-base text-[#64748B] leading-relaxed">Download videos in 4K, 1080p, and 720p resolutions depending on the source quality.</p>
+              <h3 className="font-bold text-xl text-[#0F172A] dark:text-white mb-3">High Quality</h3>
+              <p className="text-base text-[#64748B] dark:text-gray-400 leading-relaxed">Download videos in 4K, 1080p, and 720p resolutions depending on the source quality.</p>
             </div>
-            <div className="p-8 bg-white rounded-2xl border border-[#E5E7EB] shadow-sm hover:shadow-md transition-shadow">
-              <div className="w-12 h-12 bg-[#ECFDF5] rounded-xl flex items-center justify-center mb-6">
+            <div className="p-8 bg-white dark:bg-[#0A0A0A] rounded-2xl border border-[#E5E7EB] dark:border-emerald-900 shadow-sm hover:shadow-md transition-shadow">
+              <div className="w-12 h-12 bg-[#ECFDF5] dark:bg-emerald-900/20 rounded-xl flex items-center justify-center mb-6">
                 <Download className="w-6 h-6 text-[#059669]" />
               </div>
-              <h3 className="font-bold text-xl text-[#0F172A] mb-3">Fast & Free</h3>
-              <p className="text-base text-[#64748B] leading-relaxed">No limitations on downloads. High-speed processing for immediate results.</p>
+              <h3 className="font-bold text-xl text-[#0F172A] dark:text-white mb-3">Fast & Free</h3>
+              <p className="text-base text-[#64748B] dark:text-gray-400 leading-relaxed">No limitations on downloads. High-speed processing for immediate results.</p>
             </div>
-            <div className="p-8 bg-white rounded-2xl border border-[#E5E7EB] shadow-sm hover:shadow-md transition-shadow">
-              <div className="w-12 h-12 bg-[#ECFDF5] rounded-xl flex items-center justify-center mb-6">
+            <div className="p-8 bg-white dark:bg-[#0A0A0A] rounded-2xl border border-[#E5E7EB] dark:border-emerald-900 shadow-sm hover:shadow-md transition-shadow">
+              <div className="w-12 h-12 bg-[#ECFDF5] dark:bg-emerald-900/20 rounded-xl flex items-center justify-center mb-6">
                 <LinkIcon className="w-6 h-6 text-[#059669]" />
               </div>
-              <h3 className="font-bold text-xl text-[#0F172A] mb-3">Universal Support</h3>
-              <p className="text-base text-[#64748B] leading-relaxed">Works with all major video hosting platforms and social media sites seamlessly.</p>
+              <h3 className="font-bold text-xl text-[#0F172A] dark:text-white mb-3">Universal Support</h3>
+              <p className="text-base text-[#64748B] dark:text-gray-400 leading-relaxed">Works with all major video hosting platforms and social media sites seamlessly.</p>
             </div>
           </div>
         )}

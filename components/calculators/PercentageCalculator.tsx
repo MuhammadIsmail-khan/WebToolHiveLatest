@@ -28,51 +28,51 @@ const PercentageCalculator: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] py-16 px-6 lg:px-12">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#020202] py-16 px-6 lg:px-12">
       <div className="max-w-2xl mx-auto">
         <div className="mb-10 text-center">
-          <Link to="/" className="inline-flex items-center text-[#475569] hover:text-[#059669] transition-colors mb-4 font-medium">
+          <Link to="/" className="inline-flex items-center text-[#475569] dark:text-gray-400 hover:text-[#059669] transition-colors mb-4 font-medium">
             <ArrowLeft className="w-5 h-5 mr-2" /> Back to Home
           </Link>
-          <h1 className="text-4xl font-bold text-[#0F172A] flex items-center justify-center gap-3">
+          <h1 className="text-4xl font-bold text-[#0F172A] dark:text-white flex items-center justify-center gap-3">
             <Percent className="w-10 h-10 text-[#059669]" />
             Percentage Calculator
           </h1>
-          <p className="text-lg text-[#64748B] mt-3">Solve common percentage problems easily.</p>
+          <p className="text-lg text-[#64748B] dark:text-gray-400 mt-3">Solve common percentage problems easily.</p>
         </div>
 
-        <div className="bg-white rounded-3xl shadow-sm border border-[#E5E7EB] p-8 md:p-12">
+        <div className="bg-white dark:bg-[#0A0A0A] rounded-3xl shadow-sm border border-[#E5E7EB] dark:border-emerald-900 p-8 md:p-12">
           {/* Tabs */}
-          <div className="flex flex-wrap gap-2 mb-8 bg-gray-50 p-2 rounded-xl">
-             <button onClick={() => { setMode('value'); setResult(null); }} className={`flex-1 py-2 px-4 rounded-lg text-sm font-bold transition-all ${mode === 'value' ? 'bg-white shadow text-[#059669]' : 'text-[#64748B] hover:bg-gray-200'}`}>% Value</button>
-             <button onClick={() => { setMode('percent'); setResult(null); }} className={`flex-1 py-2 px-4 rounded-lg text-sm font-bold transition-all ${mode === 'percent' ? 'bg-white shadow text-[#059669]' : 'text-[#64748B] hover:bg-gray-200'}`}>What % is?</button>
-             <button onClick={() => { setMode('change'); setResult(null); }} className={`flex-1 py-2 px-4 rounded-lg text-sm font-bold transition-all ${mode === 'change' ? 'bg-white shadow text-[#059669]' : 'text-[#64748B] hover:bg-gray-200'}`}>% Change</button>
+          <div className="flex flex-wrap gap-2 mb-8 bg-gray-50 dark:bg-[#111] p-2 rounded-xl">
+             <button onClick={() => { setMode('value'); setResult(null); }} className={`flex-1 py-2 px-4 rounded-lg text-sm font-bold transition-all ${mode === 'value' ? 'bg-white dark:bg-[#222] shadow text-[#059669]' : 'text-[#64748B] dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-[#333]'}`}>% Value</button>
+             <button onClick={() => { setMode('percent'); setResult(null); }} className={`flex-1 py-2 px-4 rounded-lg text-sm font-bold transition-all ${mode === 'percent' ? 'bg-white dark:bg-[#222] shadow text-[#059669]' : 'text-[#64748B] dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-[#333]'}`}>What % is?</button>
+             <button onClick={() => { setMode('change'); setResult(null); }} className={`flex-1 py-2 px-4 rounded-lg text-sm font-bold transition-all ${mode === 'change' ? 'bg-white dark:bg-[#222] shadow text-[#059669]' : 'text-[#64748B] dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-[#333]'}`}>% Change</button>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-6 text-[#0F172A] dark:text-white">
             {mode === 'value' && (
                <div className="flex items-center gap-4 text-xl">
                  <span>What is</span>
-                 <input type="number" value={val1} onChange={e => setVal1(e.target.value)} className="w-24 border-b-2 border-[#059669] text-center focus:outline-none py-1" placeholder="15" />
+                 <input type="number" value={val1} onChange={e => setVal1(e.target.value)} className="w-24 border-b-2 border-[#059669] bg-transparent text-center focus:outline-none py-1" placeholder="15" />
                  <span>% of</span>
-                 <input type="number" value={val2} onChange={e => setVal2(e.target.value)} className="w-24 border-b-2 border-[#059669] text-center focus:outline-none py-1" placeholder="200" />
+                 <input type="number" value={val2} onChange={e => setVal2(e.target.value)} className="w-24 border-b-2 border-[#059669] bg-transparent text-center focus:outline-none py-1" placeholder="200" />
                  <span>?</span>
                </div>
             )}
             {mode === 'percent' && (
                <div className="flex items-center gap-4 text-xl">
-                 <input type="number" value={val1} onChange={e => setVal1(e.target.value)} className="w-24 border-b-2 border-[#059669] text-center focus:outline-none py-1" placeholder="25" />
+                 <input type="number" value={val1} onChange={e => setVal1(e.target.value)} className="w-24 border-b-2 border-[#059669] bg-transparent text-center focus:outline-none py-1" placeholder="25" />
                  <span>is what % of</span>
-                 <input type="number" value={val2} onChange={e => setVal2(e.target.value)} className="w-24 border-b-2 border-[#059669] text-center focus:outline-none py-1" placeholder="100" />
+                 <input type="number" value={val2} onChange={e => setVal2(e.target.value)} className="w-24 border-b-2 border-[#059669] bg-transparent text-center focus:outline-none py-1" placeholder="100" />
                  <span>?</span>
                </div>
             )}
             {mode === 'change' && (
                <div className="flex items-center gap-4 text-xl flex-wrap">
                  <span>Change from</span>
-                 <input type="number" value={val1} onChange={e => setVal1(e.target.value)} className="w-24 border-b-2 border-[#059669] text-center focus:outline-none py-1" placeholder="100" />
+                 <input type="number" value={val1} onChange={e => setVal1(e.target.value)} className="w-24 border-b-2 border-[#059669] bg-transparent text-center focus:outline-none py-1" placeholder="100" />
                  <span>to</span>
-                 <input type="number" value={val2} onChange={e => setVal2(e.target.value)} className="w-24 border-b-2 border-[#059669] text-center focus:outline-none py-1" placeholder="150" />
+                 <input type="number" value={val2} onChange={e => setVal2(e.target.value)} className="w-24 border-b-2 border-[#059669] bg-transparent text-center focus:outline-none py-1" placeholder="150" />
                  <span>?</span>
                </div>
             )}
@@ -84,8 +84,8 @@ const PercentageCalculator: React.FC = () => {
 
           {result && (
             <div className="mt-8 text-center animate-fade-in-up">
-              <div className="text-sm text-[#64748B] uppercase tracking-wider font-semibold">Result</div>
-              <div className="text-5xl font-bold text-[#0F172A] my-2">{result}%</div>
+              <div className="text-sm text-[#64748B] dark:text-gray-400 uppercase tracking-wider font-semibold">Result</div>
+              <div className="text-5xl font-bold text-[#0F172A] dark:text-white my-2">{result}%</div>
             </div>
           )}
         </div>

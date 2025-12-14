@@ -234,19 +234,19 @@ const PdfConverter: React.FC = () => {
   // RENDER
   // --------------------------------------------------------------------------
   return (
-    <div className="min-h-screen bg-[#F8FAFC] py-16 px-6 lg:px-12">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#020202] py-16 px-6 lg:px-12">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="flex justify-between items-center mb-8">
           <div className="flex items-center gap-4">
-            <Link to="/" className="p-2 rounded-xl hover:bg-white hover:shadow-sm transition-all text-[#475569]">
+            <Link to="/" className="p-2 rounded-xl hover:bg-white dark:hover:bg-[#0A0A0A] hover:shadow-sm transition-all text-[#475569] dark:text-gray-400">
               <ArrowLeft className="w-6 h-6" />
             </Link>
-            <h1 className="text-3xl font-bold text-[#0F172A]">PDF Converter</h1>
+            <h1 className="text-3xl font-bold text-[#0F172A] dark:text-white">PDF Converter</h1>
           </div>
           <button 
             onClick={reset}
-            className="text-[#475569] hover:text-[#EF4444] font-medium text-base px-4 py-2 rounded-lg hover:bg-red-50 transition-colors"
+            className="text-[#475569] dark:text-gray-400 hover:text-[#EF4444] font-medium text-base px-4 py-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
           >
             Reset All
           </button>
@@ -258,15 +258,15 @@ const PdfConverter: React.FC = () => {
                 onClick={() => handleModeChange('to_pdf')}
                 className={`p-6 rounded-3xl border-2 transition-all flex flex-col items-center gap-3 relative overflow-hidden ${
                     mode === 'to_pdf' 
-                    ? 'border-[#059669] bg-[#ECFDF5] text-[#059669] shadow-md' 
-                    : 'border-white bg-white text-gray-400 hover:border-gray-200 hover:text-gray-600'
+                    ? 'border-[#059669] bg-[#ECFDF5] dark:bg-emerald-900/30 text-[#059669] shadow-md' 
+                    : 'border-white dark:border-emerald-900 bg-white dark:bg-[#0A0A0A] text-gray-400 hover:border-gray-200 dark:hover:border-emerald-700 hover:text-gray-600 dark:hover:text-gray-200'
                 }`}
             >
-                <div className={`p-3 rounded-full ${mode === 'to_pdf' ? 'bg-[#059669] text-white' : 'bg-gray-100'}`}>
+                <div className={`p-3 rounded-full ${mode === 'to_pdf' ? 'bg-[#059669] text-white' : 'bg-gray-100 dark:bg-[#111]'}`}>
                     <Layers className="w-6 h-6" />
                 </div>
                 <div>
-                    <span className="font-bold text-lg block">Images to PDF</span>
+                    <span className="font-bold text-lg block text-[#0F172A] dark:text-white">Images to PDF</span>
                     <span className="text-xs opacity-70 mt-1 block">JPG, PNG, WEBP → PDF</span>
                 </div>
             </button>
@@ -274,15 +274,15 @@ const PdfConverter: React.FC = () => {
                 onClick={() => handleModeChange('from_pdf')}
                 className={`p-6 rounded-3xl border-2 transition-all flex flex-col items-center gap-3 relative overflow-hidden ${
                     mode === 'from_pdf' 
-                    ? 'border-[#059669] bg-[#ECFDF5] text-[#059669] shadow-md' 
-                    : 'border-white bg-white text-gray-400 hover:border-gray-200 hover:text-gray-600'
+                    ? 'border-[#059669] bg-[#ECFDF5] dark:bg-emerald-900/30 text-[#059669] shadow-md' 
+                    : 'border-white dark:border-emerald-900 bg-white dark:bg-[#0A0A0A] text-gray-400 hover:border-gray-200 dark:hover:border-emerald-700 hover:text-gray-600 dark:hover:text-gray-200'
                 }`}
             >
-                <div className={`p-3 rounded-full ${mode === 'from_pdf' ? 'bg-[#059669] text-white' : 'bg-gray-100'}`}>
+                <div className={`p-3 rounded-full ${mode === 'from_pdf' ? 'bg-[#059669] text-white' : 'bg-gray-100 dark:bg-[#111]'}`}>
                     <FileBox className="w-6 h-6" />
                 </div>
                 <div>
-                    <span className="font-bold text-lg block">PDF to Image</span>
+                    <span className="font-bold text-lg block text-[#0F172A] dark:text-white">PDF to Image</span>
                     <span className="text-xs opacity-70 mt-1 block">PDF → JPG, PNG</span>
                 </div>
             </button>
@@ -295,25 +295,25 @@ const PdfConverter: React.FC = () => {
                 
                 {/* Uploader Card */}
                 <div 
-                    className="bg-white p-8 rounded-3xl border-2 border-dashed border-[#CBD5E1] hover:border-[#059669] transition-colors cursor-pointer text-center group"
+                    className="bg-white dark:bg-[#0A0A0A] p-8 rounded-3xl border-2 border-dashed border-[#CBD5E1] dark:border-emerald-900 hover:border-[#059669] dark:hover:border-emerald-500 transition-colors cursor-pointer text-center group"
                     onClick={() => fileInputRef.current?.click()}
                 >
-                    <div className="w-16 h-16 bg-[#ECFDF5] rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                    <div className="w-16 h-16 bg-[#ECFDF5] dark:bg-emerald-900/20 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
                         <Upload className="w-8 h-8 text-[#059669]" />
                     </div>
-                    <h3 className="font-bold text-[#0F172A] mb-1">
+                    <h3 className="font-bold text-[#0F172A] dark:text-white mb-1">
                         {mode === 'to_pdf' ? 'Add Images' : 'Upload PDF'}
                     </h3>
-                    <p className="text-sm text-[#64748B] mb-4">
+                    <p className="text-sm text-[#64748B] dark:text-gray-400 mb-4">
                         {mode === 'to_pdf' ? 'JPG, PNG, WEBP supported' : 'Select a PDF document'}
                     </p>
                     {mode === 'to_pdf' && (
-                        <div className="flex items-center justify-center gap-2 text-xs text-gray-400 font-medium bg-gray-50 py-1 px-2 rounded-lg mx-auto w-max">
+                        <div className="flex items-center justify-center gap-2 text-xs text-gray-400 font-medium bg-gray-50 dark:bg-[#111] py-1 px-2 rounded-lg mx-auto w-max">
                             <span>IMG</span> <ArrowRight className="w-3 h-3" /> <span>PDF</span>
                         </div>
                     )}
                     {mode === 'from_pdf' && (
-                        <div className="flex items-center justify-center gap-2 text-xs text-gray-400 font-medium bg-gray-50 py-1 px-2 rounded-lg mx-auto w-max">
+                        <div className="flex items-center justify-center gap-2 text-xs text-gray-400 font-medium bg-gray-50 dark:bg-[#111] py-1 px-2 rounded-lg mx-auto w-max">
                             <span>PDF</span> <ArrowRight className="w-3 h-3" /> <span>JPG/PNG</span>
                         </div>
                     )}
@@ -329,8 +329,8 @@ const PdfConverter: React.FC = () => {
 
                 {/* Settings Panel */}
                 {(selectedImages.length > 0 || pdfFile) && (
-                    <div className="bg-white p-6 rounded-2xl border border-[#E5E7EB] shadow-sm animate-fade-in">
-                        <h3 className="font-bold text-[#0F172A] mb-4 flex items-center gap-2">
+                    <div className="bg-white dark:bg-[#0A0A0A] p-6 rounded-2xl border border-[#E5E7EB] dark:border-emerald-900 shadow-sm animate-fade-in">
+                        <h3 className="font-bold text-[#0F172A] dark:text-white mb-4 flex items-center gap-2">
                             <Settings2 className="w-5 h-5 text-[#059669]" /> 
                             {mode === 'to_pdf' ? 'PDF Settings' : 'Export Settings'}
                         </h3>
@@ -338,34 +338,34 @@ const PdfConverter: React.FC = () => {
                         {mode === 'to_pdf' ? (
                             <div className="space-y-4">
                                 <div>
-                                    <label className="text-xs font-bold text-[#64748B] uppercase mb-2 block">Page Size</label>
+                                    <label className="text-xs font-bold text-[#64748B] dark:text-gray-400 uppercase mb-2 block">Page Size</label>
                                     <div className="grid grid-cols-2 gap-2">
                                         <button 
                                             onClick={() => setPdfPageSize('a4')}
-                                            className={`py-2 rounded-lg text-sm font-semibold border ${pdfPageSize === 'a4' ? 'bg-gray-100 border-gray-400 text-black' : 'border-gray-200 text-gray-500'}`}
+                                            className={`py-2 rounded-lg text-sm font-semibold border ${pdfPageSize === 'a4' ? 'bg-gray-100 dark:bg-[#222] border-gray-400 dark:border-emerald-500 text-black dark:text-white' : 'border-gray-200 dark:border-emerald-900 text-gray-500 dark:text-gray-400'}`}
                                         >
                                             A4
                                         </button>
                                         <button 
                                             onClick={() => setPdfPageSize('fit')}
-                                            className={`py-2 rounded-lg text-sm font-semibold border ${pdfPageSize === 'fit' ? 'bg-gray-100 border-gray-400 text-black' : 'border-gray-200 text-gray-500'}`}
+                                            className={`py-2 rounded-lg text-sm font-semibold border ${pdfPageSize === 'fit' ? 'bg-gray-100 dark:bg-[#222] border-gray-400 dark:border-emerald-500 text-black dark:text-white' : 'border-gray-200 dark:border-emerald-900 text-gray-500 dark:text-gray-400'}`}
                                         >
                                             Fit Image
                                         </button>
                                     </div>
                                 </div>
                                 <div>
-                                    <label className="text-xs font-bold text-[#64748B] uppercase mb-2 block">Orientation</label>
+                                    <label className="text-xs font-bold text-[#64748B] dark:text-gray-400 uppercase mb-2 block">Orientation</label>
                                     <div className="grid grid-cols-2 gap-2">
                                         <button 
                                             onClick={() => setPdfOrientation('portrait')}
-                                            className={`py-2 rounded-lg text-sm font-semibold border ${pdfOrientation === 'portrait' ? 'bg-gray-100 border-gray-400 text-black' : 'border-gray-200 text-gray-500'}`}
+                                            className={`py-2 rounded-lg text-sm font-semibold border ${pdfOrientation === 'portrait' ? 'bg-gray-100 dark:bg-[#222] border-gray-400 dark:border-emerald-500 text-black dark:text-white' : 'border-gray-200 dark:border-emerald-900 text-gray-500 dark:text-gray-400'}`}
                                         >
                                             Portrait
                                         </button>
                                         <button 
                                             onClick={() => setPdfOrientation('landscape')}
-                                            className={`py-2 rounded-lg text-sm font-semibold border ${pdfOrientation === 'landscape' ? 'bg-gray-100 border-gray-400 text-black' : 'border-gray-200 text-gray-500'}`}
+                                            className={`py-2 rounded-lg text-sm font-semibold border ${pdfOrientation === 'landscape' ? 'bg-gray-100 dark:bg-[#222] border-gray-400 dark:border-emerald-500 text-black dark:text-white' : 'border-gray-200 dark:border-emerald-900 text-gray-500 dark:text-gray-400'}`}
                                         >
                                             Landscape
                                         </button>
@@ -374,7 +374,7 @@ const PdfConverter: React.FC = () => {
                                 <button 
                                     onClick={convertImagesToPdf}
                                     disabled={isGeneratingPdf}
-                                    className="w-full bg-[#0F172A] text-white py-3 rounded-xl font-bold mt-4 hover:bg-black transition-all flex items-center justify-center gap-2"
+                                    className="w-full bg-[#0F172A] dark:bg-white text-white dark:text-[#0F172A] py-3 rounded-xl font-bold mt-4 hover:bg-black dark:hover:bg-gray-200 transition-all flex items-center justify-center gap-2"
                                 >
                                     {isGeneratingPdf ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
                                     Download PDF
@@ -383,17 +383,17 @@ const PdfConverter: React.FC = () => {
                         ) : (
                             <div className="space-y-4">
                                 <div>
-                                    <label className="text-xs font-bold text-[#64748B] uppercase mb-2 block">Output Format</label>
+                                    <label className="text-xs font-bold text-[#64748B] dark:text-gray-400 uppercase mb-2 block">Output Format</label>
                                     <div className="grid grid-cols-2 gap-2">
                                         <button 
                                             onClick={() => setOutputImageFormat('image/jpeg')}
-                                            className={`py-2 rounded-lg text-sm font-semibold border ${outputImageFormat === 'image/jpeg' ? 'bg-gray-100 border-gray-400 text-black' : 'border-gray-200 text-gray-500'}`}
+                                            className={`py-2 rounded-lg text-sm font-semibold border ${outputImageFormat === 'image/jpeg' ? 'bg-gray-100 dark:bg-[#222] border-gray-400 dark:border-emerald-500 text-black dark:text-white' : 'border-gray-200 dark:border-emerald-900 text-gray-500 dark:text-gray-400'}`}
                                         >
                                             JPG
                                         </button>
                                         <button 
                                             onClick={() => setOutputImageFormat('image/png')}
-                                            className={`py-2 rounded-lg text-sm font-semibold border ${outputImageFormat === 'image/png' ? 'bg-gray-100 border-gray-400 text-black' : 'border-gray-200 text-gray-500'}`}
+                                            className={`py-2 rounded-lg text-sm font-semibold border ${outputImageFormat === 'image/png' ? 'bg-gray-100 dark:bg-[#222] border-gray-400 dark:border-emerald-500 text-black dark:text-white' : 'border-gray-200 dark:border-emerald-900 text-gray-500 dark:text-gray-400'}`}
                                         >
                                             PNG
                                         </button>
@@ -402,7 +402,7 @@ const PdfConverter: React.FC = () => {
                                 <button 
                                     onClick={downloadAllAsZip}
                                     disabled={isZipping || pdfPages.length === 0}
-                                    className="w-full bg-[#0F172A] text-white py-3 rounded-xl font-bold mt-4 hover:bg-black transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                                    className="w-full bg-[#0F172A] dark:bg-white text-white dark:text-[#0F172A] py-3 rounded-xl font-bold mt-4 hover:bg-black dark:hover:bg-gray-200 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
                                 >
                                     {isZipping ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Archive className="w-4 h-4" />}
                                     Download All (ZIP)
@@ -415,7 +415,7 @@ const PdfConverter: React.FC = () => {
 
             {/* RIGHT: Preview Area */}
             <div className="lg:col-span-2">
-                <div className="bg-[#E2E8F0] rounded-3xl border border-[#CBD5E1] p-6 min-h-[600px] flex flex-col relative overflow-hidden">
+                <div className="bg-[#E2E8F0] dark:bg-[#0A0A0A] rounded-3xl border border-[#CBD5E1] dark:border-emerald-900 p-6 min-h-[600px] flex flex-col relative overflow-hidden">
                     <div 
                         className="absolute inset-0 pointer-events-none opacity-10" 
                         style={{ 
@@ -428,14 +428,14 @@ const PdfConverter: React.FC = () => {
                     {mode === 'to_pdf' && (
                         <div className="relative z-10 w-full">
                             {selectedImages.length === 0 ? (
-                                <div className="h-full flex flex-col items-center justify-center text-gray-400 min-h-[500px]">
+                                <div className="h-full flex flex-col items-center justify-center text-gray-400 dark:text-gray-600 min-h-[500px]">
                                     <ImageIcon className="w-16 h-16 mb-4 opacity-50" />
                                     <p>Select images to start creating your PDF</p>
                                 </div>
                             ) : (
                                 <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                                     {selectedImages.map((img, idx) => (
-                                        <div key={idx} className="group relative aspect-[3/4] bg-white p-2 rounded-xl shadow-md transform transition-all hover:scale-105">
+                                        <div key={idx} className="group relative aspect-[3/4] bg-white dark:bg-[#111] p-2 rounded-xl shadow-md transform transition-all hover:scale-105 border border-transparent dark:border-emerald-900/50">
                                             <img 
                                                 src={URL.createObjectURL(img)} 
                                                 alt={`Page ${idx + 1}`}
@@ -455,7 +455,7 @@ const PdfConverter: React.FC = () => {
                                     {/* Add More Button */}
                                     <div 
                                         onClick={() => fileInputRef.current?.click()}
-                                        className="aspect-[3/4] border-2 border-dashed border-gray-400 rounded-xl flex flex-col items-center justify-center text-gray-500 hover:bg-white/50 hover:border-[#059669] hover:text-[#059669] transition-all cursor-pointer"
+                                        className="aspect-[3/4] border-2 border-dashed border-gray-400 dark:border-emerald-900 rounded-xl flex flex-col items-center justify-center text-gray-500 hover:bg-white/50 dark:hover:bg-emerald-900/10 hover:border-[#059669] hover:text-[#059669] transition-all cursor-pointer"
                                     >
                                         <Upload className="w-8 h-8 mb-2" />
                                         <span className="font-bold text-sm">Add More</span>
@@ -474,20 +474,20 @@ const PdfConverter: React.FC = () => {
                                     <p className="font-bold">Rendering PDF Pages...</p>
                                 </div>
                             ) : pdfPages.length === 0 ? (
-                                <div className="h-full flex flex-col items-center justify-center text-gray-400 min-h-[500px]">
+                                <div className="h-full flex flex-col items-center justify-center text-gray-400 dark:text-gray-600 min-h-[500px]">
                                     <FileText className="w-16 h-16 mb-4 opacity-50" />
                                     <p>Upload a PDF to view and download pages as images</p>
                                 </div>
                             ) : (
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     {pdfPages.map((pageData, idx) => (
-                                        <div key={idx} className="bg-white rounded-xl shadow-lg p-2 group">
-                                            <div className="flex justify-between items-center px-2 py-2 mb-1 border-b border-gray-100">
-                                                <span className="text-xs font-bold text-gray-500 uppercase">Page {idx + 1}</span>
+                                        <div key={idx} className="bg-white dark:bg-[#111] rounded-xl shadow-lg p-2 group border border-gray-100 dark:border-emerald-900/50">
+                                            <div className="flex justify-between items-center px-2 py-2 mb-1 border-b border-gray-100 dark:border-emerald-900/30">
+                                                <span className="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase">Page {idx + 1}</span>
                                                 <a 
                                                     href={pageData} 
                                                     download={`page-${idx + 1}.${outputImageFormat.split('/')[1]}`}
-                                                    className="text-[#059669] hover:bg-[#ECFDF5] p-1.5 rounded-lg transition-colors"
+                                                    className="text-[#059669] hover:bg-[#ECFDF5] dark:hover:bg-emerald-900/30 p-1.5 rounded-lg transition-colors"
                                                     title="Download this page"
                                                 >
                                                     <Download className="w-4 h-4" />
@@ -496,7 +496,7 @@ const PdfConverter: React.FC = () => {
                                             <img 
                                                 src={pageData} 
                                                 alt={`Page ${idx + 1}`} 
-                                                className="w-full h-auto rounded-lg border border-gray-100"
+                                                className="w-full h-auto rounded-lg border border-gray-100 dark:border-emerald-900/20"
                                             />
                                         </div>
                                     ))}

@@ -19,7 +19,8 @@ import {
   Presentation,
   FileType2,
   FileCode,
-  Palette
+  Palette,
+  PenTool
 } from 'lucide-react';
 import { ToolItem, ToolCategory } from '../types';
 import ToolCard from './ToolCard';
@@ -96,6 +97,16 @@ const tools: ToolItem[] = [
   },
   
   // Image & Video
+  {
+    id: 'icon-gen',
+    title: 'AI Icon Generator',
+    description: 'Generate custom SVG icons from text prompts using AI. Free & scalable.',
+    icon: PenTool,
+    category: ToolCategory.AI,
+    isNew: true,
+    isAiPowered: true,
+    path: '/icon-generator'
+  },
   {
     id: 'color-tools',
     title: 'Color Intelligence',
@@ -204,10 +215,10 @@ const ToolsGrid: React.FC = () => {
   return (
     <div className="max-w-screen-2xl mx-auto px-6 lg:px-12 py-24 2xl:py-32">
       <div className="text-center mb-20">
-        <h2 className="text-4xl md:text-5xl font-bold text-[#0F172A] mb-6">
+        <h2 className="text-4xl md:text-5xl font-bold text-[#0F172A] dark:text-white mb-6">
           Most Popular Tools
         </h2>
-        <p className="text-[#475569] max-w-3xl mx-auto text-xl">
+        <p className="text-[#475569] dark:text-neutral-400 max-w-3xl mx-auto text-xl">
           Explore our most used utilities. From AI-driven analysis to simple conversions.
         </p>
       </div>
